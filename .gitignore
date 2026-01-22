@@ -33,6 +33,9 @@ evaluations/fairface/outputs/*/face_crops/
 evaluations/OFIQ/outputs/
 evaluations/CosineSimilarity/outputs/
 
+# Model weights (large files - use Git LFS if needed)
+evaluations/fairface/models/*.onnx
+
 # Build artifacts (C++ builds, compiled binaries)
 evaluations/OFIQ/OFIQ-Project/install_x86_64/
 evaluations/OFIQ/OFIQ-Project/build/
