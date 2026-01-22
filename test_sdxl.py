@@ -11,6 +11,7 @@ SDXL_NEGATIVE_PROMPT = (
     "illustration, anime, cgi, "
     "beauty filter, airbrushed, plastic skin, overprocessed, "
     "multiple people, duplicate face, extra face, "
+    "profile view,side view, no three-quarter angle,"
     "deformed face, bad anatomy, distorted, disfigured, "
     "cross-eyed, asymmetrical eyes, extra pupils, "
     "text, watermark, logo, timestamp, HUD, "
@@ -59,8 +60,10 @@ def main():
 # test prompt 5
     test_prompt = (
     "22-year-old Black female captured by convenience store checkout camera, verification-area CCTV still, "
-    "single person, hands down or hands out of frame, no documents, "
-    "slight sensor noise, minor CCTV motion blur, subject facing camera, facing camera, eyes open, neutral expression, "
+    "single person, no documents, "
+    "frontal view, head-on, shoulders squared to camera,"
+    "eyes open, neutral expression, "
+    "slight sensor noise, minor CCTV motion blur, "
     "unedited photograph, no skin retouching, mixed fluorescent and daylight, realistic appearance, visible skin texture, "
     "denim jacket, long hair tied back, thin chain necklace, average build, straight nose, square face"
 )

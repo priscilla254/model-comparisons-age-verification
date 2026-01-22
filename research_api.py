@@ -96,6 +96,7 @@ SDXL_NEGATIVE_PROMPT = (
     "illustration, anime, cgi, "
     "beauty filter, airbrushed, plastic skin, overprocessed, "
     "multiple people, duplicate face, extra face, "
+    "profile view,side view, no three-quarter angle,"
     "deformed face, bad anatomy, distorted, disfigured, "
     "cross-eyed, asymmetrical eyes, extra pupils, "
     "text, watermark, logo, timestamp, HUD, "
@@ -138,7 +139,7 @@ STYLE_GUARD_BY_MODEL = {
     "everyday retail realism, "
     "no cinematic look, no editorial photo, "
     "not a passport photo, not a studio portrait, not a mugshot, "
-    "no on-screen text, no camera labels, no HUD, no timestamp overlay"
+    "no on-screen text, no camera labels, no HUD, no timestamp overlay, "
 )
 }
 
@@ -377,6 +378,10 @@ def build_prompt(ethnicity: str, gender: str, model: str = "") -> Dict[str, Any]
     # Clean up commas and whitespace
     full_prompt = clean_prompt_commas(full_prompt)
 
+    # SDXL-only prompt rewrite to avoid changing BASE_PROMPT_TEMPLATE
+    if model == "sdxl-web":
+        full_prompt = apply_sdxl_prompt_overrides(full_prompt)
+
     return {
         "prompt": full_prompt,
         "age": int(age),
@@ -426,7 +431,9 @@ def build_prompt_from_draw(draw: dict, model: str, case_id: str = None) -> dict:
     )
     # Clean up commas and whitespace
     prompt = clean_prompt_commas(prompt)
-
+    # SDXL-only prompt rewrite to avoid changing BASE_PROMPT_TEMPLATE
+    if model == "sdxl-web":
+        prompt = apply_sdxl_prompt_overrides(prompt)
     # Use provided case_id, or compute from draw
     final_case_id = case_id if case_id else compute_case_id(draw)
 
@@ -442,6 +449,153 @@ def build_prompt_from_draw(draw: dict, model: str, case_id: str = None) -> dict:
         "prompt": prompt,
         "case_id": final_case_id,  # Include case_id in meta so save_generation_record can use it
     }
+
+def enhance_midjourney_gender(prompt: str, gender: str) -> str:
+    """
+    Enhance Midjourney prompt with explicit gender reinforcement to prevent gender confusion.
+    Adds gender specification early in the prompt and reinforces it if needed.
+    """
+    if not gender:
+        return prompt
+    
+    gender_lower = gender.lower().strip()
+    prompt_lower = prompt.lower()
+    
+    # Check if gender is already mentioned early in the prompt (first 100 chars)
+    early_prompt = prompt[:100].lower()
+    if gender_lower in early_prompt:
+        # Gender is already present early, but add reinforcement after age/ethnicity if not already strong
+        # Look for pattern like "X-year-old Y Z" where Z should be the gender
+        if f"-year-old" in prompt_lower:
+            # Find the gender mention and ensure it's clear
+            # If gender appears but might be ambiguous, add reinforcement
+            if gender_lower == "female":
+                # Add explicit female markers if not already strong
+                if "woman" not in prompt_lower[:150] and "female" in prompt_lower[:150]:
+                    # Already has female, should be okay
+                    pass
+                elif "woman" not in prompt_lower[:150]:
+                    # Add "woman" for clarity
+                    prompt = re.sub(
+                        r"(\d+-year-old\s+[^,]+\s+)(female)(\s|,)",
+                        r"\1\2 woman\3",
+                        prompt,
+                        count=1,
+                        flags=re.IGNORECASE
+                    )
+            elif gender_lower == "male":
+                # Add explicit male markers if not already strong
+                if "man" not in prompt_lower[:150] and "male" in prompt_lower[:150]:
+                    # Already has male, should be okay
+                    pass
+                elif "man" not in prompt_lower[:150]:
+                    # Add "man" for clarity
+                    prompt = re.sub(
+                        r"(\d+-year-old\s+[^,]+\s+)(male)(\s|,)",
+                        r"\1\2 man\3",
+                        prompt,
+                        count=1,
+                        flags=re.IGNORECASE
+                    )
+    else:
+        # Gender not found early - this shouldn't happen with current template, but add it
+        if "-year-old" in prompt_lower:
+            prompt = re.sub(
+                r"(\d+-year-old\s+[^,]+\s+)(,|\s)",
+                rf"\1{gender} \2",
+                prompt,
+                count=1,
+                flags=re.IGNORECASE
+            )
+    
+    # Clean up any double spaces
+    prompt = re.sub(r"\s+", " ", prompt).strip()
+    return prompt
+
+def apply_sdxl_prompt_overrides(prompt: str) -> str:
+    """
+    SDXL-only prompt rewrite to avoid changing BASE_PROMPT_TEMPLATE.
+    Keeps semantics but nudges SDXL toward frontal, head-on verification framing.
+    Matches the working prompt structure from test_sdxl.py.
+    
+    Expected order after transformation:
+    ...no documents, frontal view, head-on, shoulders squared to camera, 
+    eyes open, neutral expression, 
+    slight sensor noise, minor CCTV motion blur, 
+    unedited photograph, no skin retouching, ...
+    """
+    p = prompt
+
+    # 1) Format location: change "{age}-year-old {ethnicity} {gender} {location}," 
+    #    to "{age}-year-old {ethnicity} {gender} captured by {location},"
+    p = re.sub(
+        r"(\d+)-year-old\s+([^,]+?)\s+([^,]+?)\s+([^,]+?),",
+        r"\1-year-old \2 \3 captured by \4,",
+        p,
+        count=1
+    )
+
+    # 2) Remove the hands clause
+    p = re.sub(r"\bhands down or hands out of frame,\s*", "", p, flags=re.IGNORECASE)
+
+    # 3) Remove empty camera_clause (results in ", ,")
+    p = re.sub(r",\s*,", ",", p)
+    p = re.sub(r",\s*eyes open", ", eyes open", p)
+    
+    # 4) Reorder elements to match working prompt structure
+    #    Current: "no documents, slight sensor noise, minor CCTV motion blur, subject facing camera, eyes open, neutral expression"
+    #    Target:  "no documents, frontal view, head-on, shoulders squared to camera, eyes open, neutral expression, slight sensor noise, minor CCTV motion blur"
+    
+    # Pattern to match: "no documents, [sensor/motion blur], subject facing camera, eyes open, neutral expression"
+    # We need to move sensor/motion blur after eyes/expression and replace subject facing with frontal view
+    if "no documents" in p.lower() and "subject facing camera" in p.lower():
+        # Extract the parts we need to reorder
+        # Match: "no documents, slight sensor noise, minor CCTV motion blur, subject facing camera, eyes open, neutral expression"
+        pattern = r"(no documents,\s*)(slight sensor noise,\s*minor cctv motion blur,\s*)(subject facing camera,\s*)(eyes open,\s*neutral expression,\s*)"
+        
+        if re.search(pattern, p, flags=re.IGNORECASE):
+            # Reorder: no documents -> frontal view -> eyes/expression -> sensor/motion blur
+            p = re.sub(
+                pattern,
+                r"\1frontal view, head-on, shoulders squared to camera, \4\2",
+                p,
+                flags=re.IGNORECASE,
+                count=1
+            )
+        else:
+            # Fallback: just replace "subject facing camera" and insert frontal phrase after "no documents"
+            p = re.sub(r"\bsubject facing camera,\s*", "", p, flags=re.IGNORECASE)
+            if "frontal view" not in p.lower():
+                p = re.sub(
+                    r"(no documents,\s*)",
+                    r"\1frontal view, head-on, shoulders squared to camera, ",
+                    p,
+                    flags=re.IGNORECASE,
+                    count=1
+                )
+
+    # 5) Add "unedited photograph, no skin retouching" after "minor CCTV motion blur"
+    if "unedited photograph" not in p.lower():
+        if "minor cctv motion blur" in p.lower():
+            p = re.sub(
+                r"(minor cctv motion blur,\s*)",
+                r"\1unedited photograph, no skin retouching, ",
+                p,
+                flags=re.IGNORECASE
+            )
+        elif "realistic appearance" in p.lower():
+            p = re.sub(
+                r"(realistic appearance)",
+                r"unedited photograph, no skin retouching, \1",
+                p,
+                flags=re.IGNORECASE
+            )
+        else:
+            p += ", unedited photograph, no skin retouching"
+
+    # 6) Clean commas/whitespace
+    p = clean_prompt_commas(p)
+    return p
 
 # -------------------------------------------------------------------
 # Helpers: image download + save + logging
@@ -615,6 +769,10 @@ def generate_midjourney():
             meta = build_prompt(ethnicity, gender, model="midjourney")
 
         prompt = meta["prompt"]
+        
+        # Enhance Midjourney prompt with explicit gender reinforcement
+        # This helps prevent gender confusion issues
+        prompt = enhance_midjourney_gender(prompt, gender)
 
         try:
             mj = MidjourneyApi(prompt, CONFIG)

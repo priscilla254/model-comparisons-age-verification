@@ -26,10 +26,16 @@ wheels/
 .installed.cfg
 *.egg
 
-# Generated datasets
-age_verification_dataset/
-storybook_pages/
-*.pdf
+
+# Evaluation outputs (large generated files - face crops, etc.)
+# Note: CSV files (predictions, metadata) are kept, but face crops are ignored
+evaluations/fairface/outputs/*/face_crops/
+evaluations/OFIQ/outputs/
+evaluations/CosineSimilarity/outputs/
+
+# Build artifacts (C++ builds, compiled binaries)
+evaluations/OFIQ/OFIQ-Project/install_x86_64/
+evaluations/OFIQ/OFIQ-Project/build/
 
 # IDE
 .vscode/
