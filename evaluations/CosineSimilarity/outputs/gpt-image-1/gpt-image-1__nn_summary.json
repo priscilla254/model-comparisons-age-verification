@@ -1,0 +1,8 @@
+{
+  "nn_mean": 0.47169851345675334,
+  "nn_median": 0.477595254778862,
+  "nn_p95": 0.5939566493034363,
+  "pct_images_nn_gt_0p75": 0.0,
+  "pct_images_nn_gt_0p80": 0.0,
+  "pct_images_nn_gt_0p85": 0.0
+}

@@ -1,0 +1,18 @@
+{
+  "n_images_with_embeddings": 350,
+  "n_pairs": 61075,
+  "pairwise_mean": 0.13454601168632507,
+  "pairwise_median": 0.12346937507390976,
+  "pairwise_std": 0.09226204454898834,
+  "pairwise_p95": 0.30426567792892456,
+  "pairwise_p99": 0.4174073040485382,
+  "pct_pairs_gt_0p75": 0.0,
+  "pct_pairs_gt_0p80": 0.0,
+  "pct_pairs_gt_0p85": 0.0,
+  "model": "gpt-image-1",
+  "n_images_total": 350,
+  "n_embeddings_success": 350,
+  "embedding_success_rate": 1.0,
+  "ctx_id": 0,
+  "det_size": 640
+}
