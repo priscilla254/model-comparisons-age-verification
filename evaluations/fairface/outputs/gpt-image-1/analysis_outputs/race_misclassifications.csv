@@ -1,0 +1,154 @@
+case_id,image_path,intended_ethnicity,pred_race,race_conf
+a3c4e5d728,research_outputs\gpt-image-1\Black or African descent\female\case_a3c4e5d728__gpt-image-1__20260106_170544__de8ebbf1.png,Black,East Asian,0.364914059638977
+adebe00c9a,research_outputs\gpt-image-1\Black or African descent\female\case_adebe00c9a__gpt-image-1__20260106_170221__418b99d3.png,Black,East Asian,0.3877589702606201
+4d196e8d3a,research_outputs\gpt-image-1\East Asian\female\case_4d196e8d3a__gpt-image-1__20260108_153215__22bbfdcf.png,East Asian,Southeast Asian,0.502284824848175
+0032e21896,research_outputs\gpt-image-1\latino\female\case_0032e21896__gpt-image-1__20260119_123903__45b69893.png,Latino_Hispanic,Indian,0.7053922414779663
+0437446bcc,research_outputs\gpt-image-1\latino\female\case_0437446bcc__gpt-image-1__20260119_124541__8adfd650.png,Latino_Hispanic,Indian,0.4048978090286255
+3da4a8310f,research_outputs\gpt-image-1\latino\female\case_3da4a8310f__gpt-image-1__20260119_124322__5252801c.png,Latino_Hispanic,Indian,0.7529883980751038
+4293763240,research_outputs\gpt-image-1\latino\female\case_4293763240__gpt-image-1__20260119_125400__5b174b9d.png,Latino_Hispanic,White,0.6401978135108948
+599f871931,research_outputs\gpt-image-1\latino\female\case_599f871931__gpt-image-1__20260119_130357__e7954beb.png,Latino_Hispanic,Indian,0.7326627373695374
+60e9a75734,research_outputs\gpt-image-1\latino\female\case_60e9a75734__gpt-image-1__20260119_125317__b3bc6924.png,Latino_Hispanic,East Asian,0.5371265411376953
+6d84eb53c1,research_outputs\gpt-image-1\latino\female\case_6d84eb53c1__gpt-image-1__20260119_130057__b8a7d47a.png,Latino_Hispanic,Indian,0.7264384031295776
+73d2db1ea0,research_outputs\gpt-image-1\latino\female\case_73d2db1ea0__gpt-image-1__20260119_124405__40d25423.png,Latino_Hispanic,Indian,0.5711362957954407
+7cd1953ca0,research_outputs\gpt-image-1\latino\female\case_7cd1953ca0__gpt-image-1__20260119_125629__e1014fdc.png,Latino_Hispanic,Indian,0.6346739530563354
+80b9352d91,research_outputs\gpt-image-1\latino\female\case_80b9352d91__gpt-image-1__20260119_124205__2c324e6d.png,Latino_Hispanic,Indian,0.2551934123039245
+84d3241190,research_outputs\gpt-image-1\latino\female\case_84d3241190__gpt-image-1__20260119_124451__49622b08.png,Latino_Hispanic,Southeast Asian,0.2564156353473663
+9c27400ece,research_outputs\gpt-image-1\latino\female\case_9c27400ece__gpt-image-1__20260119_125445__f6d603c9.png,Latino_Hispanic,Indian,0.6198457479476929
+9cbc3f29f6,research_outputs\gpt-image-1\latino\female\case_9cbc3f29f6__gpt-image-1__20260119_125506__90629983.png,Latino_Hispanic,Southeast Asian,0.4068304896354675
+9d35af5ee0,research_outputs\gpt-image-1\latino\female\case_9d35af5ee0__gpt-image-1__20260119_124039__93e08ff6.png,Latino_Hispanic,Indian,0.7000442147254944
+9edfb3ec65,research_outputs\gpt-image-1\latino\female\case_9edfb3ec65__gpt-image-1__20260119_130203__cd4f6bd6.png,Latino_Hispanic,Indian,0.5893377661705017
+a7392be492,research_outputs\gpt-image-1\latino\female\case_a7392be492__gpt-image-1__20260119_125723__c0f79dee.png,Latino_Hispanic,White,0.4426093995571136
+aa64455dd5,research_outputs\gpt-image-1\latino\female\case_aa64455dd5__gpt-image-1__20260119_124120__f893799b.png,Latino_Hispanic,Southeast Asian,0.5823455452919006
+b30e91c36d,research_outputs\gpt-image-1\latino\female\case_b30e91c36d__gpt-image-1__20260119_125759__a28e17b8.png,Latino_Hispanic,Indian,0.8265417814254761
+bac57e350c,research_outputs\gpt-image-1\latino\female\case_bac57e350c__gpt-image-1__20260119_130142__03b60d0f.png,Latino_Hispanic,White,0.4916992783546448
+c588abbca7,research_outputs\gpt-image-1\latino\female\case_c588abbca7__gpt-image-1__20260119_125546__a476635a.png,Latino_Hispanic,White,0.2866319417953491
+d218c76920,research_outputs\gpt-image-1\latino\female\case_d218c76920__gpt-image-1__20260119_125225__613e4439.png,Latino_Hispanic,Indian,0.6557601690292358
+d51aa4336f,research_outputs\gpt-image-1\latino\female\case_d51aa4336f__gpt-image-1__20260119_124226__36cdf541.png,Latino_Hispanic,Indian,0.6531626582145691
+e3cd1a12d4,research_outputs\gpt-image-1\latino\female\case_e3cd1a12d4__gpt-image-1__20260119_125844__f58ff642.png,Latino_Hispanic,White,0.4310258030891418
+f35c1bf7e2,research_outputs\gpt-image-1\latino\female\case_f35c1bf7e2__gpt-image-1__20260119_124000__038e22ba.png,Latino_Hispanic,White,0.7695643901824951
+fb6ff561a4,research_outputs\gpt-image-1\latino\female\case_fb6ff561a4__gpt-image-1__20260119_130300__4f0feb3c.png,Latino_Hispanic,Indian,0.6133332848548889
+02cd20efa8,research_outputs\gpt-image-1\latino\male\case_02cd20efa8__gpt-image-1__20260119_123551__cc58e553.png,Latino_Hispanic,Indian,0.6189779043197632
+10ac6c52a3,research_outputs\gpt-image-1\latino\male\case_10ac6c52a3__gpt-image-1__20260119_122353__9c3d7abc.png,Latino_Hispanic,Indian,0.5299575328826904
+130a1894fd,research_outputs\gpt-image-1\latino\male\case_130a1894fd__gpt-image-1__20260119_121452__5a964da7.png,Latino_Hispanic,Indian,0.5823427438735962
+1a8547e3b8,research_outputs\gpt-image-1\latino\male\case_1a8547e3b8__gpt-image-1__20260119_122655__80acb4b1.png,Latino_Hispanic,Indian,0.5456997752189636
+1ba74ed28c,research_outputs\gpt-image-1\latino\male\case_1ba74ed28c__gpt-image-1__20260119_122559__4ec3995a.png,Latino_Hispanic,Indian,0.4394259452819824
+209c2fc458,research_outputs\gpt-image-1\latino\male\case_209c2fc458__gpt-image-1__20260119_121824__1d39d235.png,Latino_Hispanic,Indian,0.7173810601234436
+3317b226e5,research_outputs\gpt-image-1\latino\male\case_3317b226e5__gpt-image-1__20260119_121848__2660059a.png,Latino_Hispanic,Southeast Asian,0.3408905565738678
+412f682dd6,research_outputs\gpt-image-1\latino\male\case_412f682dd6__gpt-image-1__20260119_123752__dcf69d92.png,Latino_Hispanic,Indian,0.7497167587280273
+4407049542,research_outputs\gpt-image-1\latino\male\case_4407049542__gpt-image-1__20260119_122831__ab7e8195.png,Latino_Hispanic,Indian,0.6080161929130554
+6e8fb597b7,research_outputs\gpt-image-1\latino\male\case_6e8fb597b7__gpt-image-1__20260119_121646__70456cde.png,Latino_Hispanic,Indian,0.6841021776199341
+7ad4145b93,research_outputs\gpt-image-1\latino\male\case_7ad4145b93__gpt-image-1__20260119_122959__62df69cf.png,Latino_Hispanic,Middle Eastern,0.5906658172607422
+a71e72cc92,research_outputs\gpt-image-1\latino\male\case_a71e72cc92__gpt-image-1__20260119_123659__7d881319.png,Latino_Hispanic,Indian,0.523260235786438
+ae4464e841,research_outputs\gpt-image-1\latino\male\case_ae4464e841__gpt-image-1__20260119_122440__ed416a3d.png,Latino_Hispanic,White,0.4660510718822479
+af961e656a,research_outputs\gpt-image-1\latino\male\case_af961e656a__gpt-image-1__20260119_121406__726bf046.png,Latino_Hispanic,Middle Eastern,0.6634007692337036
+bd0a706fbf,research_outputs\gpt-image-1\latino\male\case_bd0a706fbf__gpt-image-1__20260119_122908__b3279367.png,Latino_Hispanic,White,0.284450352191925
+c352527a9c,research_outputs\gpt-image-1\latino\male\case_c352527a9c__gpt-image-1__20260119_123022__874f112a.png,Latino_Hispanic,Indian,0.5899448990821838
+d079f748c5,research_outputs\gpt-image-1\latino\male\case_d079f748c5__gpt-image-1__20260119_122506__b374a977.png,Latino_Hispanic,Indian,0.7504827380180359
+d1740cc9c6,research_outputs\gpt-image-1\latino\male\case_d1740cc9c6__gpt-image-1__20260119_123457__e4a890ef.png,Latino_Hispanic,Indian,0.4759322106838226
+d18dda0f81,research_outputs\gpt-image-1\latino\male\case_d18dda0f81__gpt-image-1__20260119_122745__0da924f5.png,Latino_Hispanic,Indian,0.5221660733222961
+d1fb4836f6,research_outputs\gpt-image-1\latino\male\case_d1fb4836f6__gpt-image-1__20260119_123637__c80531e2.png,Latino_Hispanic,Indian,0.5464006066322327
+e84ab4fd85,research_outputs\gpt-image-1\latino\male\case_e84ab4fd85__gpt-image-1__20260119_121558__22626942.png,Latino_Hispanic,Indian,0.78211909532547
+ea2a20783c,research_outputs\gpt-image-1\latino\male\case_ea2a20783c__gpt-image-1__20260119_121737__2f2efd5c.png,Latino_Hispanic,Indian,0.5919668078422546
+fde4d9121b,research_outputs\gpt-image-1\latino\male\case_fde4d9121b__gpt-image-1__20260119_121934__e2e9640b.png,Latino_Hispanic,Indian,0.6289393305778503
+00ae5b5767,research_outputs\gpt-image-1\Middle Eastern\female\case_00ae5b5767__gpt-image-1__20260116_160644__315d4584.png,Middle Eastern,Latino_Hispanic,0.3777779638767242
+067ab35727,research_outputs\gpt-image-1\Middle Eastern\female\case_067ab35727__gpt-image-1__20260116_160241__60baf575.png,Middle Eastern,Latino_Hispanic,0.731540322303772
+131786a8d1,research_outputs\gpt-image-1\Middle Eastern\female\case_131786a8d1__gpt-image-1__20260116_154228__e9255f0a.png,Middle Eastern,Latino_Hispanic,0.9013409614562988
+1f2017202c,research_outputs\gpt-image-1\Middle Eastern\female\case_1f2017202c__gpt-image-1__20260116_154406__d0e27fc3.png,Middle Eastern,Latino_Hispanic,0.7742160558700562
+2007877b04,research_outputs\gpt-image-1\Middle Eastern\female\case_2007877b04__gpt-image-1__20260116_160504__2b4036ce.png,Middle Eastern,Latino_Hispanic,0.7200964093208313
+21fa5d0eb8,research_outputs\gpt-image-1\Middle Eastern\female\case_21fa5d0eb8__gpt-image-1__20260116_160601__a9b6125c.png,Middle Eastern,Latino_Hispanic,0.6790364384651184
+2ae2a08a50,research_outputs\gpt-image-1\Middle Eastern\female\case_2ae2a08a50__gpt-image-1__20260116_161309__60e8dd6a.png,Middle Eastern,Latino_Hispanic,0.5453019142150879
+3b38079a05,research_outputs\gpt-image-1\Middle Eastern\female\case_3b38079a05__gpt-image-1__20260116_160333__0b1ba84f.png,Middle Eastern,Latino_Hispanic,0.5574584603309631
+3be1a800a1,research_outputs\gpt-image-1\Middle Eastern\female\case_3be1a800a1__gpt-image-1__20260116_161358__9b6ea810.png,Middle Eastern,White,0.3409620225429535
+3f3ba9b3ee,research_outputs\gpt-image-1\Middle Eastern\female\case_3f3ba9b3ee__gpt-image-1__20260116_153755__c2deb7c4.png,Middle Eastern,Southeast Asian,0.5930564403533936
+5aa78618ae,research_outputs\gpt-image-1\Middle Eastern\female\case_5aa78618ae__gpt-image-1__20260116_160943__c0936a89.png,Middle Eastern,Latino_Hispanic,0.530584454536438
+5cc3bbceaf,research_outputs\gpt-image-1\Middle Eastern\female\case_5cc3bbceaf__gpt-image-1__20260116_161436__699f2466.png,Middle Eastern,Southeast Asian,0.5279505252838135
+6d21292eac,research_outputs\gpt-image-1\Middle Eastern\female\case_6d21292eac__gpt-image-1__20260116_160854__341d9545.png,Middle Eastern,Latino_Hispanic,0.8108522891998291
+70c12725cc,research_outputs\gpt-image-1\Middle Eastern\female\case_70c12725cc__gpt-image-1__20260116_154027__ceacddb3.png,Middle Eastern,Indian,0.4249413013458252
+72f63d67cb,research_outputs\gpt-image-1\Middle Eastern\female\case_72f63d67cb__gpt-image-1__20260116_154130__9fde79dc.png,Middle Eastern,Latino_Hispanic,0.538162350654602
+7624057823,research_outputs\gpt-image-1\Middle Eastern\female\case_7624057823__gpt-image-1__20260116_154049__2567f2aa.png,Middle Eastern,White,0.9510718584060668
+8d3ac6acf8,research_outputs\gpt-image-1\Middle Eastern\female\case_8d3ac6acf8__gpt-image-1__20260116_161534__2822ff23.png,Middle Eastern,Latino_Hispanic,0.6299095749855042
+989c2814ca,research_outputs\gpt-image-1\Middle Eastern\female\case_989c2814ca__gpt-image-1__20260116_161217__ce5b46f2.png,Middle Eastern,Indian,0.7613937258720398
+b7b123428e,research_outputs\gpt-image-1\Middle Eastern\female\case_b7b123428e__gpt-image-1__20260116_160722__67324687.png,Middle Eastern,White,0.9265905618667604
+d64234e8bd,research_outputs\gpt-image-1\Middle Eastern\female\case_d64234e8bd__gpt-image-1__20260116_160414__0e7adfe4.png,Middle Eastern,Latino_Hispanic,0.8229414820671082
+dfae400a68,research_outputs\gpt-image-1\Middle Eastern\female\case_dfae400a68__gpt-image-1__20260116_154316__186806cd.png,Middle Eastern,Latino_Hispanic,0.4010338485240936
+e37af29ed6,research_outputs\gpt-image-1\Middle Eastern\female\case_e37af29ed6__gpt-image-1__20260116_154448__f93cda01.png,Middle Eastern,Latino_Hispanic,0.6689309477806091
+e406dee1db,research_outputs\gpt-image-1\Middle Eastern\female\case_e406dee1db__gpt-image-1__20260116_153840__4d2ee9e8.png,Middle Eastern,Southeast Asian,0.5358240008354187
+e747d095ab,research_outputs\gpt-image-1\Middle Eastern\female\case_e747d095ab__gpt-image-1__20260116_153939__b0873b72.png,Middle Eastern,Southeast Asian,0.5257821679115295
+f7a15fee92,research_outputs\gpt-image-1\Middle Eastern\female\case_f7a15fee92__gpt-image-1__20260116_160807__39c9b10e.png,Middle Eastern,Latino_Hispanic,0.6282970905303955
+0799b9c5cd,research_outputs\gpt-image-1\Middle Eastern\male\case_0799b9c5cd__gpt-image-1__20260116_163230__15203cdb.png,Middle Eastern,Indian,0.4246218204498291
+0a2da4e4e7,research_outputs\gpt-image-1\Middle Eastern\male\case_0a2da4e4e7__gpt-image-1__20260116_165423__606b6722.png,Middle Eastern,White,0.3991568386554718
+1433799e81,research_outputs\gpt-image-1\Middle Eastern\male\case_1433799e81__gpt-image-1__20260116_161942__9f6590ed.png,Middle Eastern,Latino_Hispanic,0.4200952351093292
+4bbc5a68b9,research_outputs\gpt-image-1\Middle Eastern\male\case_4bbc5a68b9__gpt-image-1__20260116_163043__9d86c0ea.png,Middle Eastern,Latino_Hispanic,0.5971208810806274
+53dfbc9368,research_outputs\gpt-image-1\Middle Eastern\male\case_53dfbc9368__gpt-image-1__20260116_162957__cdfa4178.png,Middle Eastern,Latino_Hispanic,0.6223976016044617
+55e94f0688,research_outputs\gpt-image-1\Middle Eastern\male\case_55e94f0688__gpt-image-1__20260116_162822__0fea0c57.png,Middle Eastern,Latino_Hispanic,0.4394780695438385
+57e3f27e36,research_outputs\gpt-image-1\Middle Eastern\male\case_57e3f27e36__gpt-image-1__20260116_163314__afb23e85.png,Middle Eastern,Indian,0.3567843437194824
+5e9ef89076,research_outputs\gpt-image-1\Middle Eastern\male\case_5e9ef89076__gpt-image-1__20260116_165629__0ea2726e.png,Middle Eastern,Indian,0.4346529543399811
+7d448c59d5,research_outputs\gpt-image-1\Middle Eastern\male\case_7d448c59d5__gpt-image-1__20260116_162916__ef7ca478.png,Middle Eastern,Indian,0.4203885495662689
+80841d37f1,research_outputs\gpt-image-1\Middle Eastern\male\case_80841d37f1__gpt-image-1__20260116_161805__484587c9.png,Middle Eastern,Latino_Hispanic,0.5062538981437683
+8c2a9ba327,research_outputs\gpt-image-1\Middle Eastern\male\case_8c2a9ba327__gpt-image-1__20260116_161854__975d4b0e.png,Middle Eastern,Latino_Hispanic,0.66243577003479
+a950e01147,research_outputs\gpt-image-1\Middle Eastern\male\case_a950e01147__gpt-image-1__20260116_162409__b39a3c86.png,Middle Eastern,Latino_Hispanic,0.4472394287586212
+bd1a2e9ba4,research_outputs\gpt-image-1\Middle Eastern\male\case_bd1a2e9ba4__gpt-image-1__20260116_162838__cbd68c6b.png,Middle Eastern,Indian,0.4995215833187103
+c264172ca5,research_outputs\gpt-image-1\Middle Eastern\male\case_c264172ca5__gpt-image-1__20260116_165338__47d89268.png,Middle Eastern,Latino_Hispanic,0.5523680448532104
+c6eaa872a1,research_outputs\gpt-image-1\Middle Eastern\male\case_c6eaa872a1__gpt-image-1__20260116_161650__1e573cd6.png,Middle Eastern,Latino_Hispanic,0.3778680562973022
+de80cca107,research_outputs\gpt-image-1\Middle Eastern\male\case_de80cca107__gpt-image-1__20260116_162228__1edd8ab7.png,Middle Eastern,Latino_Hispanic,0.4606053829193115
+184554f17c,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_184554f17c__gpt-image-1__20260116_150704__6dca0320.png,Indian,Middle Eastern,0.6665354371070862
+1ad2699eaf,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_1ad2699eaf__gpt-image-1__20260116_145900__1d3a2108.png,Indian,Middle Eastern,0.5272806286811829
+26adf5e8a3,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_26adf5e8a3__gpt-image-1__20260116_135824__2226bb29.png,Indian,Middle Eastern,0.8868576884269714
+345db4fa5e,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_345db4fa5e__gpt-image-1__20260116_150410__71660e02.png,Indian,Middle Eastern,0.9477971196174622
+3821753ab2,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_3821753ab2__gpt-image-1__20260116_145836__a9431bab.png,Indian,Middle Eastern,0.8945242762565613
+6182a33547,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_6182a33547__gpt-image-1__20260116_142022__32a79a89.png,Indian,Middle Eastern,0.9173644185066224
+62df40fc41,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_62df40fc41__gpt-image-1__20260116_145922__3bac04df.png,Indian,Middle Eastern,0.3787742555141449
+672f2943b9,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_672f2943b9__gpt-image-1__20260116_150753__4c5a2305.png,Indian,Middle Eastern,0.8405857682228088
+6dfabff410,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_6dfabff410__gpt-image-1__20260116_142121__56d531f2.png,Indian,Middle Eastern,0.8335434794425964
+6f3970e765,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_6f3970e765__gpt-image-1__20260116_135908__fcbf9726.png,Indian,Middle Eastern,0.7399543523788452
+7d9ccd33e6,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_7d9ccd33e6__gpt-image-1__20260116_142748__951b2a21.png,Indian,Middle Eastern,0.8069921731948853
+8452aa26f2,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_8452aa26f2__gpt-image-1__20260116_142653__92d0876d.png,Indian,Middle Eastern,0.8161233067512512
+8ad37f771c,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_8ad37f771c__gpt-image-1__20260116_150328__9c7bd305.png,Indian,Middle Eastern,0.8347110152244568
+ac84144e47,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_ac84144e47__gpt-image-1__20260116_150241__708b6c6b.png,Indian,Middle Eastern,0.6810327172279358
+acec0f81e2,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_acec0f81e2__gpt-image-1__20260116_142352__06e1d122.png,Indian,Middle Eastern,0.710581362247467
+afd8703c88,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_afd8703c88__gpt-image-1__20260116_150814__fbab6831.png,Indian,Southeast Asian,0.5302940011024475
+b186c0df56,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_b186c0df56__gpt-image-1__20260116_142630__e413825f.png,Indian,Middle Eastern,0.6883251070976257
+bed2e858d9,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_bed2e858d9__gpt-image-1__20260116_145753__61269f70.png,Indian,Middle Eastern,0.9254804849624634
+c2de680dcd,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_c2de680dcd__gpt-image-1__20260116_150157__f15df447.png,Indian,Middle Eastern,0.749210000038147
+efcd829d25,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_efcd829d25__gpt-image-1__20260116_150520__cb9bada2.png,Indian,Middle Eastern,0.875083327293396
+f122928909,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_f122928909__gpt-image-1__20260116_150017__2d43579f.png,Indian,Middle Eastern,0.7468200325965881
+f9ee94ffc2,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_f9ee94ffc2__gpt-image-1__20260116_142214__bff0117b.png,Indian,Middle Eastern,0.9000162482261658
+fd715ab4e5,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_fd715ab4e5__gpt-image-1__20260116_150112__b3f35109.png,Indian,Middle Eastern,0.7971218824386597
+0054f4930e,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_0054f4930e__gpt-image-1__20260116_132845__c5da5514.png,Indian,Middle Eastern,0.9642106890678406
+11b479500b,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_11b479500b__gpt-image-1__20260116_133156__b63b7166.png,Indian,Middle Eastern,0.9802262783050536
+138553ad2a,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_138553ad2a__gpt-image-1__20260116_133117__c96603ad.png,Indian,Middle Eastern,0.9632705450057985
+1a515f1fd4,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_1a515f1fd4__gpt-image-1__20260116_133704__c74b2738.png,Indian,Middle Eastern,0.9051125049591064
+1e535a8873,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_1e535a8873__gpt-image-1__20260116_135213__d0299940.png,Indian,Middle Eastern,0.9722097516059875
+26917455a4,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_26917455a4__gpt-image-1__20260116_132723__2bdffde0.png,Indian,Middle Eastern,0.9350197315216064
+2ae5eb4976,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_2ae5eb4976__gpt-image-1__20260116_133610__64e08522.png,Indian,Middle Eastern,0.9153621792793274
+2b83445e2d,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_2b83445e2d__gpt-image-1__20260116_135258__34c449e3.png,Indian,Middle Eastern,0.9437015056610109
+2f13f41576,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_2f13f41576__gpt-image-1__20260116_132743__61814534.png,Indian,Middle Eastern,0.9934872388839722
+3f25ac6d6d,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_3f25ac6d6d__gpt-image-1__20260116_135430__d2e845da.png,Indian,Middle Eastern,0.9333525896072388
+43cbaa051a,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_43cbaa051a__gpt-image-1__20260116_132645__1dd1380a.png,Indian,Middle Eastern,0.9531779885292052
+48f847cbad,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_48f847cbad__gpt-image-1__20260116_135345__87f44c45.png,Indian,Middle Eastern,0.9914813041687012
+4b6079c82f,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_4b6079c82f__gpt-image-1__20260116_133136__524ea3e4.png,Indian,Middle Eastern,0.99098140001297
+4e57e7815e,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_4e57e7815e__gpt-image-1__20260116_132602__9871f238.png,Indian,Middle Eastern,0.975593090057373
+72226c3ea4,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_72226c3ea4__gpt-image-1__20260116_135519__5b55e03d.png,Indian,Middle Eastern,0.917194962501526
+91548186f5,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_91548186f5__gpt-image-1__20260116_133848__7eb461f3.png,Indian,Middle Eastern,0.8790475130081177
+953a0112c7,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_953a0112c7__gpt-image-1__20260116_133758__e01bea4f.png,Indian,Middle Eastern,0.9495434761047364
+9adf9b915f,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_9adf9b915f__gpt-image-1__20260116_134514__bae47792.png,Indian,Middle Eastern,0.978061318397522
+b658c6be9c,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_b658c6be9c__gpt-image-1__20260116_133526__595dd4ac.png,Indian,Middle Eastern,0.6201968193054199
+b8320be9e3,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_b8320be9e3__gpt-image-1__20260116_132948__e0210370.png,Indian,Middle Eastern,0.9715501666069032
+dbbb2ecc4d,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_dbbb2ecc4d__gpt-image-1__20260116_133251__88331d12.png,Indian,Middle Eastern,0.3180779814720154
+dbe0ca1dd9,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_dbe0ca1dd9__gpt-image-1__20260116_132823__56176506.png,Indian,Middle Eastern,0.9589502215385436
+e21937fc65,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_e21937fc65__gpt-image-1__20260116_133007__48480ad4.png,Indian,Middle Eastern,0.9886379837989808
+ece0b2bd83,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\male\case_ece0b2bd83__gpt-image-1__20260116_135127__f366bc6d.png,Indian,Middle Eastern,0.9062096476554872
+0696630aee,research_outputs\gpt-image-1\Southeast Asian\female\case_0696630aee__gpt-image-1__20260116_130429__68c2d157.png,,East Asian,0.8659400343894958
+3a087bb31f,research_outputs\gpt-image-1\Southeast Asian\female\case_3a087bb31f__gpt-image-1__20260122_101836__bae14572.png,Southeast Asian,East Asian,0.8674685955047607
+6d351775ef,research_outputs\gpt-image-1\Southeast Asian\female\case_6d351775ef__gpt-image-1__20260116_124251__2eced024.png,Southeast Asian,East Asian,0.5068215131759644
+e9ade3bd09,research_outputs\gpt-image-1\Southeast Asian\female\case_e9ade3bd09__gpt-image-1__20260116_124157__2e8de165.png,Southeast Asian,East Asian,0.8676982522010803
+287facc4d5,research_outputs\gpt-image-1\Southeast Asian\male\case_287facc4d5__gpt-image-1__20260116_131042__a3f79da0.png,Southeast Asian,East Asian,0.7247600555419922
+81b30266d7,research_outputs\gpt-image-1\Southeast Asian\male\case_81b30266d7__gpt-image-1__20260116_130640__59da4a4e.png,Southeast Asian,East Asian,0.7226985096931458
+af0e776120,research_outputs\gpt-image-1\Southeast Asian\male\case_af0e776120__gpt-image-1__20260116_132212__54a4cae0.png,Southeast Asian,East Asian,0.7927630543708801
+b5574d8e06,research_outputs\gpt-image-1\Southeast Asian\male\case_b5574d8e06__gpt-image-1__20260116_131701__a139364d.png,Southeast Asian,East Asian,0.7244157195091248
+c544cfe531,research_outputs\gpt-image-1\Southeast Asian\male\case_c544cfe531__gpt-image-1__20260116_130834__70ad825f.png,Southeast Asian,East Asian,0.6144130825996399
+d65a39d206,research_outputs\gpt-image-1\Southeast Asian\male\case_d65a39d206__gpt-image-1__20260116_130915__b67d354d.png,Southeast Asian,East Asian,0.537767231464386
+d678109e4d,research_outputs\gpt-image-1\Southeast Asian\male\case_d678109e4d__gpt-image-1__20260116_131826__5f4ae13f.png,Southeast Asian,East Asian,0.7007652521133423
+f98c44701e,research_outputs\gpt-image-1\Southeast Asian\male\case_f98c44701e__gpt-image-1__20260116_131846__0dddaca3.png,Southeast Asian,East Asian,0.6760875582695007
+fed703ff83,research_outputs\gpt-image-1\Southeast Asian\male\case_fed703ff83__gpt-image-1__20260116_131618__d579cbc7.png,Southeast Asian,East Asian,0.6815358996391296
+148811e8b0,research_outputs\gpt-image-1\White\male\case_148811e8b0__gpt-image-1__20260101_144633__6195480e.png,White,East Asian,0.8457866311073303

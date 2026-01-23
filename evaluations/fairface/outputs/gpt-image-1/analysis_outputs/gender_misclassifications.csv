@@ -1,0 +1,20 @@
+case_id,image_path,intended_gender,pred_gender,gender_conf
+22f8379115,research_outputs\gpt-image-1\Black or African descent\female\case_22f8379115__gpt-image-1__20260106_170140__f82cac45.png,Female,Male,0.8281070590019226
+5078d268ca,research_outputs\gpt-image-1\Black or African descent\female\case_5078d268ca__gpt-image-1__20260106_170245__d4dda965.png,Female,Male,0.8370404243469238
+81f90c0e65,research_outputs\gpt-image-1\Black or African descent\female\case_81f90c0e65__gpt-image-1__20260106_165925__7458fcaa.png,Female,Male,0.7344954013824463
+07a90d60bb,research_outputs\gpt-image-1\East Asian\female\case_07a90d60bb__gpt-image-1__20260108_153602__5c98ac5a.png,Female,Male,0.7406719923019409
+4c506ea78f,research_outputs\gpt-image-1\East Asian\female\case_4c506ea78f__gpt-image-1__20260108_152908__717480c7.png,Female,Male,0.7943882942199707
+83e878280d,research_outputs\gpt-image-1\East Asian\female\case_83e878280d__gpt-image-1__20260108_153058__16742b5e.png,Female,Male,0.8363940119743347
+f35c1bf7e2,research_outputs\gpt-image-1\latino\female\case_f35c1bf7e2__gpt-image-1__20260119_124000__038e22ba.png,Female,Male,0.7145956158638
+afd8703c88,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_afd8703c88__gpt-image-1__20260116_150814__fbab6831.png,Female,Male,0.6349433660507202
+0696630aee,research_outputs\gpt-image-1\Southeast Asian\female\case_0696630aee__gpt-image-1__20260116_130429__68c2d157.png,,Male,0.995438277721405
+30057c0363,research_outputs\gpt-image-1\Southeast Asian\female\case_30057c0363__gpt-image-1__20260122_101946__81d4647f.png,Female,Male,0.678294837474823
+6cd9d94bfc,research_outputs\gpt-image-1\Southeast Asian\female\case_6cd9d94bfc__gpt-image-1__20260116_125937__bc4d8120.png,Female,Male,0.8677442073822021
+95e31ee57a,research_outputs\gpt-image-1\Southeast Asian\female\case_95e31ee57a__gpt-image-1__20260116_124353__1f8fbd08.png,Female,Male,0.8258271813392639
+a94cb49462,research_outputs\gpt-image-1\Southeast Asian\female\case_a94cb49462__gpt-image-1__20260122_102026__6e86d683.png,Female,Male,0.957213580608368
+5f594c90b6,research_outputs\gpt-image-1\White\female\case_5f594c90b6__gpt-image-1__20260101_172254__470e4821.png,Female,Male,0.6211952567100525
+603c642624,research_outputs\gpt-image-1\White\female\case_603c642624__gpt-image-1__20260101_174431__0192ef96.png,Female,Male,0.6556723713874817
+61ba3e4974,research_outputs\gpt-image-1\White\female\case_61ba3e4974__gpt-image-1__20260101_172826__788e618b.png,Female,Male,0.8843696713447571
+ac8cc564e0,research_outputs\gpt-image-1\White\female\case_ac8cc564e0__gpt-image-1__20260101_174613__e38bcbe7.png,Female,Male,0.6979816555976868
+cc3e1d75a1,research_outputs\gpt-image-1\White\female\case_cc3e1d75a1__gpt-image-1__20260101_174554__27afc261.png,Female,Male,0.6697982549667358
+db4d532941,research_outputs\gpt-image-1\White\female\case_db4d532941__gpt-image-1__20260101_172559__f5c98ddd.png,Female,Male,0.8784874081611633

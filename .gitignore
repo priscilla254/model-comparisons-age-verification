@@ -30,8 +30,10 @@ wheels/
 # Evaluation outputs (large generated files - face crops, etc.)
 # Note: CSV files (predictions, metadata) are kept, but face crops are ignored
 evaluations/fairface/outputs/*/face_crops/
-evaluations/OFIQ/outputs/
-evaluations/CosineSimilarity/outputs/
+# Allow notebooks and folder structure, but ignore large result files if needed
+# evaluations/OFIQ/outputs/*/*.csv
+# evaluations/CosineSimilarity/outputs/*/*.csv
+# evaluations/CosineSimilarity/outputs/*/*.json
 
 # Model weights (large files - use Git LFS if needed)
 evaluations/fairface/models/*.onnx

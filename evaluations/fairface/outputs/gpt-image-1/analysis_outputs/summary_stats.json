@@ -1,0 +1,14 @@
+{
+  "total_images": 350,
+  "faces_detected": 350,
+  "face_detection_rate": 1.0,
+  "race_accuracy": 0.5628571428571428,
+  "race_correct_count": 197,
+  "race_total": 350,
+  "gender_accuracy": 0.9457142857142857,
+  "gender_correct_count": 331,
+  "gender_total": 350,
+  "age_accuracy": 0.6314285714285715,
+  "age_correct_count": 221,
+  "age_total": 350
+}

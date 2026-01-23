@@ -1,0 +1,103 @@
+{
+  "Black or African descent": {
+    "n_pairs": 1225,
+    "mean": 0.2179,
+    "median": 0.2124,
+    "std": 0.1064,
+    "min": -0.0846,
+    "max": 0.6204,
+    "pct_below_0.15": 28.73,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 352,
+    "count_above_0.75": 0
+  },
+  "East Asian": {
+    "n_pairs": 1225,
+    "mean": 0.2463,
+    "median": 0.2321,
+    "std": 0.1057,
+    "min": 0.0066,
+    "max": 0.5941,
+    "pct_below_0.15": 17.71,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 217,
+    "count_above_0.75": 0
+  },
+  "Middle Eastern": {
+    "n_pairs": 1225,
+    "mean": 0.213,
+    "median": 0.1871,
+    "std": 0.1251,
+    "min": -0.0643,
+    "max": 0.6019,
+    "pct_below_0.15": 36.33,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 445,
+    "count_above_0.75": 0
+  },
+  "South Asian (Indian subcontinent)": {
+    "n_pairs": 1225,
+    "mean": 0.2653,
+    "median": 0.2524,
+    "std": 0.1161,
+    "min": -0.0473,
+    "max": 0.6264,
+    "pct_below_0.15": 16.98,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 208,
+    "count_above_0.75": 0
+  },
+  "Southeast Asian": {
+    "n_pairs": 1225,
+    "mean": 0.243,
+    "median": 0.2315,
+    "std": 0.1074,
+    "min": -0.04,
+    "max": 0.6442,
+    "pct_below_0.15": 20.24,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 248,
+    "count_above_0.75": 0
+  },
+  "White": {
+    "n_pairs": 1225,
+    "mean": 0.1458,
+    "median": 0.1391,
+    "std": 0.0939,
+    "min": -0.1142,
+    "max": 0.5473,
+    "pct_below_0.15": 55.59,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 681,
+    "count_above_0.75": 0
+  },
+  "latino": {
+    "n_pairs": 1225,
+    "mean": 0.2452,
+    "median": 0.2298,
+    "std": 0.1129,
+    "min": -0.0498,
+    "max": 0.5903,
+    "pct_below_0.15": 20.82,
+    "pct_above_0.75": 0.0,
+    "count_below_0.15": 255,
+    "count_above_0.75": 0
+  },
+  "_metadata": {
+    "total_pairs": 8575,
+    "total_images": 350,
+    "ethnicity_groups": {
+      "Black or African descent": 50,
+      "East Asian": 50,
+      "latino": 50,
+      "Middle Eastern": 50,
+      "South Asian (Indian subcontinent)": 50,
+      "Southeast Asian": 50,
+      "White": 50
+    },
+    "interpretation": {
+      "pct_below_0.15": "Percentage of pairs with very different faces (similarity < 0.15)",
+      "pct_above_0.75": "Percentage of pairs with very similar faces (similarity > 0.75) - potential identity collapse"
+    }
+  }
+}

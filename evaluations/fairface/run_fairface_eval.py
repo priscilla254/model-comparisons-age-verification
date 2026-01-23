@@ -96,7 +96,16 @@ def load_metadata_lookup():
     """Load metadata CSV to map case_id to intended values."""
     lookup = {}
     # Try to find metadata CSV in the model output directory
-    metadata_csv = MODEL_OUT_DIR / "gpt_images_metadata.csv"
+    # Support both gpt-images and sdxl-web metadata files
+    if args.model == "gpt-image-1":
+        metadata_csv = MODEL_OUT_DIR / "gpt_images_metadata.csv"
+    elif args.model == "sdxl-web":
+        metadata_csv = MODEL_OUT_DIR / "sdxl_images_metadata.csv"
+    else:
+        # Try both for other models or fallback
+        metadata_csv = MODEL_OUT_DIR / "gpt_images_metadata.csv"
+        if not metadata_csv.exists():
+            metadata_csv = MODEL_OUT_DIR / "sdxl_images_metadata.csv"
     
     if not metadata_csv.exists():
         print(f"Warning: {metadata_csv} not found. Metadata linking will be skipped.")
