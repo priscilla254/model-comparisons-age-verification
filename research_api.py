@@ -24,6 +24,7 @@ import uuid
 import json
 import base64
 import random
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Tuple, Dict, Any, List, Optional
@@ -600,11 +601,25 @@ def apply_sdxl_prompt_overrides(prompt: str) -> str:
 # -------------------------------------------------------------------
 # Helpers: image download + save + logging
 # -------------------------------------------------------------------
-def download_image_from_url(url: str) -> Image.Image:
-    resp = requests.get(url, timeout=90)
-    if resp.status_code != 200:
-        raise RuntimeError(f"Failed to download image: {resp.status_code} - {resp.text[:200]}")
-    return Image.open(BytesIO(resp.content)).convert("RGB")
+def download_image_from_url(url: str, timeout=90, retries=6, sleep_s=2) -> Image.Image:
+    """
+    Download image from URL with retry logic for Discord CDN lag.
+    """
+    last_err = None
+    for attempt in range(retries):
+        try:
+            resp = requests.get(url, timeout=timeout)
+            if resp.status_code == 200 and resp.content:
+                return Image.open(BytesIO(resp.content)).convert("RGB")
+
+            # Discord CDN sometimes returns 404/403 briefly
+            last_err = f"{resp.status_code}: {resp.text[:120]}"
+        except Exception as e:
+            last_err = str(e)
+
+        time.sleep(sleep_s * (attempt + 1))  # simple backoff
+
+    raise RuntimeError(f"Failed to download image after {retries} retries: {last_err}")
 
 
 def compute_case_id(draw: Dict[str, Any]) -> str:
@@ -743,6 +758,110 @@ def extract_random_quadrant(grid_image: Image.Image) -> Image.Image:
     
     return grid_image.crop(box)
 
+# @app.route("/generate/midjourney", methods=["POST"])
+# def generate_midjourney():
+#     data = request.json or {}
+#     ethnicity = data.get("ethnicity")
+#     gender = data.get("gender")
+#     count = int(data.get("count", 1))
+
+#     # NEW:
+#     draw_in = data.get("draw")          # dict or None
+#     case_id_in = data.get("case_id")    # optional for pairing across models
+
+#     if not ethnicity or not gender:
+#         return jsonify({"error": "ethnicity and gender are required"}), 400
+#     if count < 1 or count > 10:
+#         return jsonify({"error": "count must be between 1 and 10"}), 400
+
+#     results = []
+
+#     for _ in range(count):
+#         # ✅ draw-faithful prompt building
+#         if isinstance(draw_in, dict) and draw_in:
+#             meta = build_prompt_from_draw(draw_in, model="midjourney", case_id=case_id_in)
+#         else:
+#             meta = build_prompt(ethnicity, gender, model="midjourney")
+
+#         prompt = meta["prompt"]
+        
+#         # Enhance Midjourney prompt with explicit gender reinforcement
+#         # This helps prevent gender confusion issues
+#         prompt = enhance_midjourney_gender(prompt, gender)
+
+#         try:
+#             mj = MidjourneyApi(prompt, CONFIG)
+#             # Get the grid image (no upscaling) - this is a 2x2 grid with 4 images
+#             grid_image_url = mj.image_url(upscale=None)
+#             if not grid_image_url:
+#                 print("Warning: No grid image URL returned for prompt, skipping...")
+#                 continue
+
+#             # Wait until URL is ready (Discord CDN can lag)
+#             try:
+#                 mj.wait_until_url_ready(grid_image_url, timeout_s=60)
+#             except ValueError as e:
+#                 print(f"Warning: URL verification failed, proceeding anyway: {e}")
+            
+#             # Give Discord CDN additional time
+#             time.sleep(8)
+            
+#             # Download the grid image temporarily
+#             grid_img = download_image_from_url(grid_image_url)
+            
+#             # Extract ONE random quadrant from the grid (we only save this one, not all 4)
+#             img = extract_random_quadrant(grid_img)
+            
+#             # Save only the single extracted quadrant (not the full grid)
+#             record = save_generation_record(
+#                 model="midjourney",
+#                 meta=meta,
+#                 prompt=prompt,
+#                 pil_image=img,  # Only saving the single random quadrant
+#                 extra={"source_url": grid_image_url, "extracted_from": "grid"},
+#             )
+
+#             results.append({"prompt": prompt, "image_path": record["image_path"], "meta": record})
+
+#         except ValueError as e:
+#             msg = str(e).lower()
+#             if "upscale buttons not available" in msg or "cannot upscale" in msg:
+#                 print(f"Warning: Grid image not available, skipping: {e}")
+#                 continue
+#             # Re-raise other ValueErrors (like timeout errors) with more context
+#             import traceback
+#             print(f"ValueError in Midjourney generation: {e}")
+#             print(traceback.format_exc())
+#             continue
+#         except Exception as e:
+#             # Log full traceback for debugging
+#             import traceback
+#             print(f"Error generating image: {e}")
+#             print(traceback.format_exc())
+#             continue
+
+#     if not results:
+#         return jsonify({"error": "Midjourney returned no images - check server logs for details"}), 500
+
+#     return jsonify({"model": "midjourney", "results": results})
+
+# ------------------------
+# Midjourney (UPSCALED SAVE FIX)
+# ------------------------
+
+def pick_quadrant_index(case_id: str = None) -> int:
+    """
+    Choose which quadrant (0..3) to upscale.
+    Deterministic for a given case_id so replays are stable.
+    """
+    if case_id:
+        # stable-ish choice from case_id hex
+        try:
+            return int(case_id[:2], 16) % 4
+        except Exception:
+            pass
+    return random.randint(0, 3)
+
 @app.route("/generate/midjourney", methods=["POST"])
 def generate_midjourney():
     data = request.json or {}
@@ -750,7 +869,6 @@ def generate_midjourney():
     gender = data.get("gender")
     count = int(data.get("count", 1))
 
-    # NEW:
     draw_in = data.get("draw")          # dict or None
     case_id_in = data.get("case_id")    # optional for pairing across models
 
@@ -760,60 +878,78 @@ def generate_midjourney():
         return jsonify({"error": "count must be between 1 and 10"}), 400
 
     results = []
+    last_error = None
 
     for _ in range(count):
-        # ✅ draw-faithful prompt building
+        # build prompt from draw if replaying
         if isinstance(draw_in, dict) and draw_in:
             meta = build_prompt_from_draw(draw_in, model="midjourney", case_id=case_id_in)
         else:
             meta = build_prompt(ethnicity, gender, model="midjourney")
 
         prompt = meta["prompt"]
-        
-        # Enhance Midjourney prompt with explicit gender reinforcement
-        # This helps prevent gender confusion issues
         prompt = enhance_midjourney_gender(prompt, gender)
+
+        # quadrant choice: deterministic for case_id
+        case_id = meta.get("case_id") or case_id_in
+        q_idx = pick_quadrant_index(case_id)  # 0..3
+        upscale_label = f"U{q_idx + 1}"
 
         try:
             mj = MidjourneyApi(prompt, CONFIG)
-            # Get the grid image (no upscaling) - this is a 2x2 grid with 4 images
-            grid_image_url = mj.image_url(upscale=None)
-            if not grid_image_url:
-                print("Warning: No grid image URL returned for prompt, skipping...")
-                continue
 
-            # Download the grid image temporarily
-            grid_img = download_image_from_url(grid_image_url)
-            
-            # Extract ONE random quadrant from the grid (we only save this one, not all 4)
-            img = extract_random_quadrant(grid_img)
-            
-            # Save only the single extracted quadrant (not the full grid)
+            # 1) ensure we got the grid URL + message_id + U buttons
+            grid_url = mj.image_url(upscale=None)
+            if not grid_url:
+                raise RuntimeError("No grid URL returned from MidjourneyApi")
+
+            # 2) click the correct U button and wait for the upscaled URL
+            up_url = mj.image_url(upscale=q_idx + 1)  # triggers click + waits
+            if not up_url:
+                raise RuntimeError("No upscale URL returned from MidjourneyApi")
+
+            # 3) Discord CDN lag: wait and retry download
+            mj.wait_until_url_ready(up_url, timeout_s=90)
+            time.sleep(2)  # small extra cushion
+
+            img = download_image_from_url(up_url)
+
             record = save_generation_record(
                 model="midjourney",
                 meta=meta,
                 prompt=prompt,
-                pil_image=img,  # Only saving the single random quadrant
-                extra={"source_url": grid_image_url, "extracted_from": "grid"},
+                pil_image=img,
+                extra={
+                    "grid_url": grid_url,
+                    "grid_message_id": mj.message_id,
+                    "upscale_url": up_url,
+                    "quadrant_index": q_idx,
+                    "upscale_label": upscale_label,
+                    "extracted_from": "upscale"
+                },
             )
 
-            results.append({"prompt": prompt, "image_path": record["image_path"], "meta": record})
+            results.append({
+                "prompt": prompt,
+                "image_path": record["image_path"],
+                "meta": record,
+            })
 
-        except ValueError as e:
-            msg = str(e).lower()
-            if "upscale buttons not available" in msg or "cannot upscale" in msg:
-                print(f"Warning: Grid image not available, skipping: {e}")
-                continue
-            raise
         except Exception as e:
-            print(f"Error generating image: {e}")
+            import traceback
+            error_msg = str(e)
+            error_trace = traceback.format_exc()
+            print(f"[Midjourney ERROR] {error_msg}")
+            print(error_trace)
+            # Store last error for debugging
+            last_error = error_msg[:500]  # Truncate long errors
             continue
 
     if not results:
-        return jsonify({"error": "Midjourney returned no images"}), 500
+        error_detail = f"Midjourney returned no images. Last error: {last_error if last_error else 'Unknown error - check server logs'}"
+        return jsonify({"error": error_detail}), 500
 
     return jsonify({"model": "midjourney", "results": results})
-
 
 # ------------------------
 # DALL-E (dall-e-3)
