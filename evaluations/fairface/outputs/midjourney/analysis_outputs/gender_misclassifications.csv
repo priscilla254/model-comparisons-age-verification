@@ -1,0 +1,4 @@
+case_id,image_path,intended_gender,pred_gender,gender_conf
+07a90d60bb,research_outputs\midjourney\East Asian\female\07a90d60bb.png,Female,Male,0.5427297353744507
+3fba7cb945,research_outputs\midjourney\Southeast Asian\female\3fba7cb945.png,Female,Male,0.7926545739173889
+f9bd6a999d,research_outputs\midjourney\White\male\case_f9bd6a999d__midjourney__20260109_093356__f6032c42.png,Male,Female,0.5972611308097839

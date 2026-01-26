@@ -189,9 +189,9 @@ Examples:
             r = run_ofiq(ofiq_exe, config, img)
             
             if r["ok"]:
-                print(f"✓ UQS={r['uqs']}")
+                print(f"[OK] UQS={r['uqs']}")
             else:
-                print(f"✗ Error: {r['error']}")
+                print(f"[ERROR] {r['error']}")
                 errors += 1
             
             w.writerow({

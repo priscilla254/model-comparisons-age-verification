@@ -215,7 +215,10 @@ for p in tqdm(sorted(img_paths), desc="Processing images"):
     # Get relative path for metadata lookup
     rel_path = p.relative_to(ROOT_DIR)
     
-    # Extract case_id from filename (format: case_XXXXXXXX__model__...)
+    # Extract case_id from filename
+    # Supports two formats:
+    # 1. case_XXXXXXXX__model__... (full format)
+    # 2. XXXXXXXXX.png (just case_id, common for Midjourney)
     case_id = None
     filename = p.stem  # filename without extension
     if filename.startswith("case_"):
@@ -225,6 +228,11 @@ for p in tqdm(sorted(img_paths), desc="Processing images"):
             case_id_part = parts[0]  # "case_3f2cb72eca"
             if case_id_part.startswith("case_"):
                 case_id = case_id_part[5:]  # Remove "case_" prefix
+    else:
+        # Check if filename is just a case_id (10 hex characters, common for Midjourney)
+        # e.g., "1e6ceb6314" or "0032e21896"
+        if len(filename) == 10 and all(c in '0123456789abcdef' for c in filename.lower()):
+            case_id = filename
     
     # Try to find metadata by case_id
     metadata = None

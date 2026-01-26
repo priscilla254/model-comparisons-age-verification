@@ -1,0 +1,129 @@
+case_id,image_path,intended_age_bin,pred_age_group,age_conf
+16fe61a953,research_outputs\sdxl-web\Black or African descent\female\case_16fe61a953__sdxl-web__20260116_105309__2be5c70b.png,20-29,30-39,0.4153157472610473
+19c2e24cd7,research_outputs\sdxl-web\Black or African descent\female\case_19c2e24cd7__sdxl-web__20260116_104855__fbda98d8.png,20-29,30-39,0.5671951770782471
+255a144e8b,research_outputs\sdxl-web\Black or African descent\female\case_255a144e8b__sdxl-web__20260116_105538__d9cd296c.png,20-29,30-39,0.4309659004211426
+adebe00c9a,research_outputs\sdxl-web\Black or African descent\female\case_adebe00c9a__sdxl-web__20260116_105123__aa8e87a5.png,20-29,30-39,0.4475130140781402
+c8c15dded0,research_outputs\sdxl-web\Black or African descent\female\case_c8c15dded0__sdxl-web__20260116_105413__10c72e62.png,20-29,30-39,0.4987513720989227
+2676eb95ed,research_outputs\sdxl-web\Black or African descent\male\case_2676eb95ed__sdxl-web__20260116_110125__278a556f.png,20-29,30-39,0.5086343288421631
+3c5640de3a,research_outputs\sdxl-web\Black or African descent\male\case_3c5640de3a__sdxl-web__20260116_110249__26ee3cbd.png,20-29,40-49,0.4520063102245331
+8c6dae02d4,research_outputs\sdxl-web\Black or African descent\male\case_8c6dae02d4__sdxl-web__20260116_105857__be4606a4.png,20-29,30-39,0.5364462733268738
+9236b430ab,research_outputs\sdxl-web\Black or African descent\male\case_9236b430ab__sdxl-web__20260116_110434__6a654465.png,20-29,30-39,0.4563798606395721
+942248d286,research_outputs\sdxl-web\Black or African descent\male\case_942248d286__sdxl-web__20260116_110002__fb45feb4.png,20-29,30-39,0.4557702839374542
+a45cd10a65,research_outputs\sdxl-web\Black or African descent\male\case_a45cd10a65__sdxl-web__20260116_110537__da95fe1d.png,20-29,30-39,0.4890904128551483
+cf1d212cea,research_outputs\sdxl-web\Black or African descent\male\case_cf1d212cea__sdxl-web__20260116_110146__a6e757a4.png,20-29,30-39,0.3178204894065857
+ef42d62fc0,research_outputs\sdxl-web\Black or African descent\male\case_ef42d62fc0__sdxl-web__20260116_110207__20eccca9.png,20-29,30-39,0.4746351242065429
+0f9b785bcc,research_outputs\sdxl-web\East Asian\female\case_0f9b785bcc__sdxl-web__20260116_111950__36562864.png,20-29,30-39,0.5081459879875183
+3b74451fee,research_outputs\sdxl-web\East Asian\female\case_3b74451fee__sdxl-web__20260116_111631__a77b325a.png,20-29,40-49,0.5283117294311523
+48e3dd6f4a,research_outputs\sdxl-web\East Asian\female\case_48e3dd6f4a__sdxl-web__20260116_111756__c0e16d9b.png,20-29,30-39,0.4565926194190979
+b15b82b435,research_outputs\sdxl-web\East Asian\female\case_b15b82b435__sdxl-web__20260116_112403__c20bac0a.png,20-29,30-39,0.59918612241745
+df804be3bb,research_outputs\sdxl-web\East Asian\female\case_df804be3bb__sdxl-web__20260116_112032__1654bb82.png,20-29,40-49,0.3821647465229034
+37eee933a2,research_outputs\sdxl-web\East Asian\male\case_37eee933a2__sdxl-web__20260116_120729__efe68827.png,20-29,30-39,0.5699811577796936
+42d0b45174,research_outputs\sdxl-web\East Asian\male\case_42d0b45174__sdxl-web__20260116_121051__f4369b17.png,20-29,30-39,0.4613679051399231
+455fe6cd06,research_outputs\sdxl-web\East Asian\male\case_455fe6cd06__sdxl-web__20260116_121029__0822f761.png,20-29,30-39,0.4819743931293487
+7209362cc6,research_outputs\sdxl-web\East Asian\male\case_7209362cc6__sdxl-web__20260116_121238__fcb7daae.png,20-29,30-39,0.4548601508140564
+86992699f5,research_outputs\sdxl-web\East Asian\male\case_86992699f5__sdxl-web__20260116_121217__39073448.png,20-29,30-39,0.4765488803386688
+925e6cfe0c,research_outputs\sdxl-web\East Asian\male\case_925e6cfe0c__sdxl-web__20260116_120542__4612f317.png,20-29,40-49,0.4418560564517975
+971b3eaa14,research_outputs\sdxl-web\East Asian\male\case_971b3eaa14__sdxl-web__20260116_121551__d15841cf.png,20-29,30-39,0.6278857588768005
+a8a489053b,research_outputs\sdxl-web\East Asian\male\case_a8a489053b__sdxl-web__20260116_121342__e9c5b68f.png,20-29,30-39,0.4868056774139404
+de1d412939,research_outputs\sdxl-web\East Asian\male\case_de1d412939__sdxl-web__20260116_121446__134a54d3.png,20-29,30-39,0.5272160172462463
+f0d83834eb,research_outputs\sdxl-web\East Asian\male\case_f0d83834eb__sdxl-web__20260116_121321__6def8397.png,20-29,30-39,0.4389463365077972
+0437446bcc,research_outputs\sdxl-web\latino\female\case_0437446bcc__sdxl-web__20260119_131102__3681c302.png,20-29,30-39,0.480474442243576
+73d2db1ea0,research_outputs\sdxl-web\latino\female\case_73d2db1ea0__sdxl-web__20260119_131019__b239a63c.png,20-29,30-39,0.4824339151382446
+7cd1953ca0,research_outputs\sdxl-web\latino\female\case_7cd1953ca0__sdxl-web__20260119_131332__17e9f4d9.png,20-29,30-39,0.4652982354164123
+c588abbca7,research_outputs\sdxl-web\latino\female\case_c588abbca7__sdxl-web__20260119_131310__cd7d9195.png,20-29,30-39,0.5483309030532837
+130a1894fd,research_outputs\sdxl-web\latino\male\case_130a1894fd__sdxl-web__20260119_131906__50df13a5.png,20-29,30-39,0.4465737342834472
+1a8547e3b8,research_outputs\sdxl-web\latino\male\case_1a8547e3b8__sdxl-web__20260119_132343__3b3e5009.png,20-29,30-39,0.6141226887702942
+1ba74ed28c,research_outputs\sdxl-web\latino\male\case_1ba74ed28c__sdxl-web__20260119_132322__afa1d44d.png,20-29,30-39,0.6243131160736084
+209c2fc458,research_outputs\sdxl-web\latino\male\case_209c2fc458__sdxl-web__20260119_132113__3255639d.png,20-29,30-39,0.63623046875
+329e15ee74,research_outputs\sdxl-web\latino\male\case_329e15ee74__sdxl-web__20260119_131949__1ae1183e.png,20-29,30-39,0.498698890209198
+4407049542,research_outputs\sdxl-web\latino\male\case_4407049542__sdxl-web__20260119_132425__e96a8114.png,20-29,30-39,0.6736329793930054
+a71e72cc92,research_outputs\sdxl-web\latino\male\case_a71e72cc92__sdxl-web__20260119_132655__23e0e25e.png,20-29,30-39,0.6218226552009583
+af961e656a,research_outputs\sdxl-web\latino\male\case_af961e656a__sdxl-web__20260119_131845__d4aa6d1f.png,20-29,30-39,0.6372354030609131
+b12dc4f279,research_outputs\sdxl-web\latino\male\case_b12dc4f279__sdxl-web__20260119_131928__b8cc8131.png,20-29,30-39,0.5654774308204651
+e84ab4fd85,research_outputs\sdxl-web\latino\male\case_e84ab4fd85__sdxl-web__20260119_132010__dd6e2684.png,20-29,30-39,0.4954302310943603
+00ae5b5767,research_outputs\sdxl-web\Middle Eastern\female\case_00ae5b5767__sdxl-web__20260118_152733__c10a7127.png,20-29,30-39,0.7241660952568054
+2007877b04,research_outputs\sdxl-web\Middle Eastern\female\case_2007877b04__sdxl-web__20260118_152651__d384314d.png,20-29,30-39,0.6432609558105469
+2ae2a08a50,research_outputs\sdxl-web\Middle Eastern\female\case_2ae2a08a50__sdxl-web__20260118_152940__154a1575.png,20-29,30-39,0.5083811283111572
+3b38079a05,research_outputs\sdxl-web\Middle Eastern\female\case_3b38079a05__sdxl-web__20260118_152609__6c5d6c1b.png,20-29,30-39,0.7091915011405945
+3be1a800a1,research_outputs\sdxl-web\Middle Eastern\female\case_3be1a800a1__sdxl-web__20260118_153002__7d54d56f.png,20-29,30-39,0.6692677736282349
+5aa78618ae,research_outputs\sdxl-web\Middle Eastern\female\case_5aa78618ae__sdxl-web__20260118_152858__8b255516.png,20-29,30-39,0.6491972208023071
+70c12725cc,research_outputs\sdxl-web\Middle Eastern\female\case_70c12725cc__sdxl-web__20260118_152321__6a338f7a.png,20-29,30-39,0.510806679725647
+72f63d67cb,research_outputs\sdxl-web\Middle Eastern\female\case_72f63d67cb__sdxl-web__20260118_152402__ad0345e5.png,20-29,30-39,0.6566864252090454
+7624057823,research_outputs\sdxl-web\Middle Eastern\female\case_7624057823__sdxl-web__20260118_152341__c33ca938.png,20-29,30-39,0.5933582186698914
+8d3ac6acf8,research_outputs\sdxl-web\Middle Eastern\female\case_8d3ac6acf8__sdxl-web__20260118_153044__bd9187b6.png,20-29,40-49,0.5267094373703003
+989c2814ca,research_outputs\sdxl-web\Middle Eastern\female\case_989c2814ca__sdxl-web__20260118_152919__1fd20d23.png,20-29,30-39,0.5534949898719788
+d64234e8bd,research_outputs\sdxl-web\Middle Eastern\female\case_d64234e8bd__sdxl-web__20260118_152630__8c777a3d.png,20-29,30-39,0.5277146100997925
+e37af29ed6,research_outputs\sdxl-web\Middle Eastern\female\case_e37af29ed6__sdxl-web__20260118_152527__772e1250.png,20-29,30-39,0.3166454136371612
+e406dee1db,research_outputs\sdxl-web\Middle Eastern\female\case_e406dee1db__sdxl-web__20260118_152237__763eab99.png,20-29,30-39,0.6849038004875183
+0799b9c5cd,research_outputs\sdxl-web\Middle Eastern\male\case_0799b9c5cd__sdxl-web__20260118_150107__e6a3456c.png,20-29,30-39,0.7559980750083923
+0d7696bcf8,research_outputs\sdxl-web\Middle Eastern\male\case_0d7696bcf8__sdxl-web__20260118_145507__39dd1437.png,20-29,30-39,0.4858245849609375
+132d7f4448,research_outputs\sdxl-web\Middle Eastern\male\case_132d7f4448__sdxl-web__20260118_150230__ec552795.png,20-29,30-39,0.6887650489807129
+1433799e81,research_outputs\sdxl-web\Middle Eastern\male\case_1433799e81__sdxl-web__20260118_145609__a9b48648.png,20-29,30-39,0.7027356028556824
+3f10197879,research_outputs\sdxl-web\Middle Eastern\male\case_3f10197879__sdxl-web__20260118_145734__17ed61b1.png,20-29,30-39,0.5045377016067505
+4bbc5a68b9,research_outputs\sdxl-web\Middle Eastern\male\case_4bbc5a68b9__sdxl-web__20260118_150024__12b3de47.png,20-29,30-39,0.6573972702026367
+53dfbc9368,research_outputs\sdxl-web\Middle Eastern\male\case_53dfbc9368__sdxl-web__20260118_150003__8992b3fe.png,20-29,30-39,0.6664758920669556
+55e94f0688,research_outputs\sdxl-web\Middle Eastern\male\case_55e94f0688__sdxl-web__20260118_145859__67f864ab.png,20-29,30-39,0.6769288778305054
+5e9ef89076,research_outputs\sdxl-web\Middle Eastern\male\case_5e9ef89076__sdxl-web__20260118_150312__8658fa7d.png,20-29,30-39,0.7662354111671448
+80841d37f1,research_outputs\sdxl-web\Middle Eastern\male\case_80841d37f1__sdxl-web__20260118_145528__afdfab5d.png,20-29,30-39,0.6374551057815552
+8c2a9ba327,research_outputs\sdxl-web\Middle Eastern\male\case_8c2a9ba327__sdxl-web__20260118_145549__68a8be75.png,20-29,30-39,0.7084862589836121
+8e0d07f406,research_outputs\sdxl-web\Middle Eastern\male\case_8e0d07f406__sdxl-web__20260118_145817__23d48782.png,20-29,30-39,0.7025324106216431
+a950e01147,research_outputs\sdxl-web\Middle Eastern\male\case_a950e01147__sdxl-web__20260118_145756__da1f98a3.png,20-29,30-39,0.6533496379852295
+ab5fd0be73,research_outputs\sdxl-web\Middle Eastern\male\case_ab5fd0be73__sdxl-web__20260118_145838__b22978e1.png,20-29,30-39,0.5956858396530151
+bd1a2e9ba4,research_outputs\sdxl-web\Middle Eastern\male\case_bd1a2e9ba4__sdxl-web__20260118_145921__15efa6f8.png,20-29,40-49,0.5750362873077393
+c264172ca5,research_outputs\sdxl-web\Middle Eastern\male\case_c264172ca5__sdxl-web__20260118_150148__f74e3eac.png,20-29,30-39,0.5942707657814026
+c7e0dca5c0,research_outputs\sdxl-web\Middle Eastern\male\case_c7e0dca5c0__sdxl-web__20260118_145651__99f6bed3.png,20-29,30-39,0.57911616563797
+de80cca107,research_outputs\sdxl-web\Middle Eastern\male\case_de80cca107__sdxl-web__20260118_145713__3f1a267a.png,20-29,30-39,0.7419736385345459
+f946761dbd,research_outputs\sdxl-web\Middle Eastern\male\case_f946761dbd__sdxl-web__20260118_145630__7d158200.png,20-29,30-39,0.684714674949646
+0e3c20d2f6,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_0e3c20d2f6__sdxl-web__20260118_131257__fb6aa5aa.png,20-29,30-39,0.4782426655292511
+184554f17c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_184554f17c__sdxl-web__20260118_131938__6d416f8b.png,20-29,30-39,0.6129489541053772
+1ad2699eaf,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_1ad2699eaf__sdxl-web__20260118_131607__1d1fd11a.png,20-29,30-39,0.4589751958847046
+26adf5e8a3,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_26adf5e8a3__sdxl-web__20260118_131109__787d3746.png,20-29,30-39,0.4866912364959717
+62df40fc41,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_62df40fc41__sdxl-web__20260118_131628__08381b1c.png,20-29,30-39,0.6448366641998291
+6dfabff410,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_6dfabff410__sdxl-web__20260118_131214__52d27dfc.png,20-29,30-39,0.5471230149269104
+6f3970e765,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_6f3970e765__sdxl-web__20260118_131129__ace8482c.png,20-29,30-39,0.5061127543449402
+7d9ccd33e6,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_7d9ccd33e6__sdxl-web__20260118_131504__ab05810e.png,20-29,30-39,0.4849381744861603
+0054f4930e,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_0054f4930e__sdxl-web__20260118_142222__7e54e383.png,20-29,30-39,0.7342575788497925
+0fc9e8750c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_0fc9e8750c__sdxl-web__20260118_142348__2fb7c29a.png,,40-49,0.5115300416946411
+11b479500b,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_11b479500b__sdxl-web__20260118_142452__37e84596.png,20-29,30-39,0.5748751163482666
+26917455a4,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_26917455a4__sdxl-web__20260118_142117__1aa65832.png,20-29,30-39,0.6947599649429321
+2b83445e2d,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_2b83445e2d__sdxl-web__20260118_142821__93f4263c.png,20-29,30-39,0.5585997104644775
+3f25ac6d6d,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_3f25ac6d6d__sdxl-web__20260118_142904__a42b00eb.png,20-29,30-39,0.5516481995582581
+5994c8e339,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_5994c8e339__sdxl-web__20260118_142326__7b7ba009.png,20-29,30-39,0.5270366668701172
+91548186f5,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_91548186f5__sdxl-web__20260118_142657__2a5db257.png,20-29,30-39,0.6678682565689087
+9adf9b915f,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_9adf9b915f__sdxl-web__20260118_142719__b579a8b4.png,20-29,30-39,0.4070920944213867
+b658c6be9c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_b658c6be9c__sdxl-web__20260118_142534__46c12464.png,20-29,30-39,0.6266815662384033
+b8320be9e3,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_b8320be9e3__sdxl-web__20260118_142244__508cec96.png,20-29,30-39,0.5178540945053101
+ece0b2bd83,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_ece0b2bd83__sdxl-web__20260118_142740__86d53300.png,20-29,30-39,0.5367528200149536
+f7a3a864f5,research_outputs\sdxl-web\Southeast Asian\female\case_f7a3a864f5__sdxl-web__20260118_094741__0602190e.png,20-29,30-39,0.4233820736408233
+fbd6415300,research_outputs\sdxl-web\Southeast Asian\female\case_fbd6415300__sdxl-web__20260122_102328__8fd9f88d.png,20-29,40-49,0.5059025883674622
+287facc4d5,research_outputs\sdxl-web\Southeast Asian\male\case_287facc4d5__sdxl-web__20260118_093137__c7aa371f.png,20-29,30-39,0.3926740288734436
+5b4f54c5d7,research_outputs\sdxl-web\Southeast Asian\male\case_5b4f54c5d7__sdxl-web__20260118_093116__a48f8ee9.png,20-29,30-39,0.5062040090560913
+6d421d18d2,research_outputs\sdxl-web\Southeast Asian\male\case_6d421d18d2__sdxl-web__20260118_093033__9b88ff2e.png,20-29,30-39,0.5146155953407288
+b5574d8e06,research_outputs\sdxl-web\Southeast Asian\male\case_b5574d8e06__sdxl-web__20260118_093345__a1a10cc4.png,20-29,30-39,0.7044306397438049
+c0e9c13f63,research_outputs\sdxl-web\Southeast Asian\male\case_c0e9c13f63__sdxl-web__20260118_093613__78751f17.png,20-29,30-39,0.588326096534729
+36f54d7d3c,research_outputs\sdxl-web\White\female\case_36f54d7d3c__sdxl-web__20260116_092730__1b73d04e.png,20-29,30-39,0.5078275799751282
+3fa61a4774,research_outputs\sdxl-web\White\female\case_3fa61a4774__sdxl-web__20260116_092646__5ab1de7d.png,20-29,30-39,0.3600151538848877
+632b559b73,research_outputs\sdxl-web\White\female\case_632b559b73__sdxl-web__20260116_092855__0a3e8899.png,20-29,30-39,0.5657406449317932
+8eef3185dd,research_outputs\sdxl-web\White\female\case_8eef3185dd__sdxl-web__20260116_093207__2f2a46d4.png,20-29,30-39,0.5088403224945068
+9eb68d2cd2,research_outputs\sdxl-web\White\female\case_9eb68d2cd2__sdxl-web__20260116_092624__6050d44a.png,20-29,30-39,0.5538385510444641
+cc3e1d75a1,research_outputs\sdxl-web\White\female\case_cc3e1d75a1__sdxl-web__20260116_093353__a1f69052.png,20-29,30-39,0.5728552937507629
+db4d532941,research_outputs\sdxl-web\White\female\case_db4d532941__sdxl-web__20260116_092813__056e716f.png,20-29,30-39,0.4780371189117431
+ef0234b93e,research_outputs\sdxl-web\White\female\case_ef0234b93e__sdxl-web__20260116_093001__eb385140.png,20-29,30-39,0.4269613623619079
+febee5e9f4,research_outputs\sdxl-web\White\female\case_febee5e9f4__sdxl-web__20260116_092752__87bc8b86.png,20-29,30-39,0.4476521015167236
+00948ae09e,research_outputs\sdxl-web\White\male\case_00948ae09e__sdxl-web__20260116_103719__01fa0152.png,20-29,30-39,0.4305452704429626
+0e82b0b7cb,research_outputs\sdxl-web\White\male\case_0e82b0b7cb__sdxl-web__20260116_103033__2268fa18.png,20-29,30-39,0.4828477203845978
+148811e8b0,research_outputs\sdxl-web\White\male\case_148811e8b0__sdxl-web__20260116_103409__85f2bb92.png,20-29,30-39,0.4536982774734497
+45081a906f,research_outputs\sdxl-web\White\male\case_45081a906f__sdxl-web__20260116_103615__ddc514f6.png,20-29,30-39,0.4339793026447296
+4da9256dc3,research_outputs\sdxl-web\White\male\case_4da9256dc3__sdxl-web__20260116_103347__5183d24c.png,20-29,30-39,0.3501672744750976
+4f9e784265,research_outputs\sdxl-web\White\male\case_4f9e784265__sdxl-web__20260116_103512__4fce6943.png,20-29,30-39,0.6852625012397766
+66f46708d9,research_outputs\sdxl-web\White\male\case_66f46708d9__sdxl-web__20260116_103055__3671263a.png,20-29,30-39,0.4505859911441803
+75782764d3,research_outputs\sdxl-web\White\male\case_75782764d3__sdxl-web__20260116_103802__03ddb9b6.png,20-29,30-39,0.5871460437774658
+7ac5a79757,research_outputs\sdxl-web\White\male\case_7ac5a79757__sdxl-web__20260116_103200__b9f81816.png,20-29,30-39,0.63261878490448
+7ca580b715,research_outputs\sdxl-web\White\male\case_7ca580b715__sdxl-web__20260116_103740__f3d501b4.png,20-29,30-39,0.5952895879745483
+9dda092012,research_outputs\sdxl-web\White\male\case_9dda092012__sdxl-web__20260116_103554__ad21f7cc.png,20-29,30-39,0.4783147871494293
+a73a6b4f86,research_outputs\sdxl-web\White\male\case_a73a6b4f86__sdxl-web__20260116_103451__74d7a01d.png,20-29,30-39,0.5710528492927551
+c0326ea979,research_outputs\sdxl-web\White\male\case_c0326ea979__sdxl-web__20260116_103822__305f7e07.png,20-29,30-39,0.5676339864730835
+c4f51b987a,research_outputs\sdxl-web\White\male\case_c4f51b987a__sdxl-web__20260116_103243__eb2df4b2.png,20-29,30-39,0.5820234417915344
+f813dace50,research_outputs\sdxl-web\White\male\case_f813dace50__sdxl-web__20260116_103533__1a4ca216.png,20-29,30-39,0.6374679207801819
+fc0333a3c0,research_outputs\sdxl-web\White\male\case_fc0333a3c0__sdxl-web__20260116_103326__77328834.png,20-29,30-39,0.6827381253242493
+fddc6a8dc5,research_outputs\sdxl-web\White\male\case_fddc6a8dc5__sdxl-web__20260116_103138__f49383b0.png,20-29,30-39,0.7267487645149231
