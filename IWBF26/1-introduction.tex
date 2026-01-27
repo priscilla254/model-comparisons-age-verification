@@ -13,7 +13,19 @@
 
 Facial image analysis has become an essential component of many modern computer vision systems, with applications ranging from identity verification and access control to facial age estimation. In particular, age estimation plays a critical role in a growing number of commercial and regulatory contexts, including access to age-restricted goods and services. Retailers and online platforms are increasingly required to verify customers’ ages to comply with regulations related to the sale of restricted items such as sharp tools, alcohol, drugs, and adult content. As a result, reliable and fair automated age estimation systems have become a key technological requirement.
 
-The development of robust facial analysis models depends heavily on the availability of large, diverse, and high-quality training datasets. However, existing facial image datasets present several significant challenges. First, many datasets are difficult to access due to licensing restrictions or high acquisition costs. Second, privacy concerns limit the collection, storage, and sharing of real facial images, particularly when vulnerable populations such as children are involved. Third, and most importantly, many publicly available datasets exhibit substantial demographic and contextual biases. These biases are often reflected in limited diversity in terms of ethnicity, cultural background, age distribution, body type, facial accessories, and perceived attractiveness.
+The development of robust facial analysis models depends heavily on the
+availability of large, diverse, and high-quality training datasets. However,
+existing facial image datasets present several significant challenges. First,
+many datasets are difficult to access due to licensing restrictions or high
+acquisition costs. Second, privacy concerns limit the collection, storage, and
+sharing of real facial images, particularly when vulnerable populations such as
+children are involved. Third, and most importantly, many publicly available
+datasets exhibit substantial demographic and contextual biases. These biases
+are often reflected in limited diversity in terms of ethnicity, cultural
+background, age distribution \cite{BuolamwiniG18,Drozdowski+20,Clapes+18}. For
+the modern generative AI models that consume all the information available
+online, there are further biases such as body type, facial accessories, and
+perceived attractiveness.
 
 As a consequence, several demographic groups remain underrepresented in current training data, including ethnic and cultural minorities, overweight individuals, children, and other marginalized populations. Models trained on such imbalanced datasets risk exhibiting reduced performance and fairness across different user groups. This raises concerns regarding the reliability, inclusiveness, and ethical deployment of facial age estimation systems in real-world settings.
 
