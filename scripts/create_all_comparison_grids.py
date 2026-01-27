@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-create_comparison_grid.py
+create_all_comparison_grids.py
 
-Creates a grid of images grouped by case_id to compare how different models
-interpret the same semantic draw (prompt).
-
-For each case_id, shows images from all available models in columns.
+Creates comparison grids for all ethnicity/gender combinations.
+Excludes DALL-E column if the folder for that ethnicity doesn't exist.
+Stores grids in features_analysis folder.
 """
 
 import json
 from pathlib import Path
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Tuple, Optional, Set
 from collections import defaultdict
 from PIL import Image, ImageDraw, ImageFont
 import argparse
@@ -26,6 +25,9 @@ MODEL_DISPLAY_NAMES = {
 
 DEFAULT_JSONL = Path("research_outputs") / "generations.jsonl"
 OUTPUT_DIR = Path("research_outputs")
+FEATURES_ANALYSIS_DIR = OUTPUT_DIR / "features_analysis"
+
+GENDERS = ["female", "male"]
 
 
 def iter_jsonl(path: Path):
@@ -35,10 +37,40 @@ def iter_jsonl(path: Path):
             line = line.strip()
             if not line:
                 continue
-            yield json.loads(line)
+            try:
+                yield json.loads(line)
+            except json.JSONDecodeError:
+                continue
 
 
-def load_images_by_case(ethnicity: str, gender: str) -> Dict[str, Dict[str, str]]:
+def get_available_ethnicities() -> List[str]:
+    """Get list of available ethnicities from the file system."""
+    ethnicities = set()
+    
+    # Check all models (except dall-e-3 which is limited)
+    for model in ["gpt-image-1", "midjourney", "sdxl-web"]:
+        model_dir = OUTPUT_DIR / model
+        if model_dir.exists():
+            for ethnicity_dir in model_dir.iterdir():
+                if ethnicity_dir.is_dir() and not ethnicity_dir.name.startswith("."):
+                    ethnicities.add(ethnicity_dir.name)
+    
+    return sorted(list(ethnicities))
+
+
+def get_available_models_for_ethnicity(ethnicity: str, gender: str) -> List[str]:
+    """Get list of models that have images for this ethnicity/gender combination."""
+    available_models = []
+    
+    for model in MODEL_ORDER:
+        model_dir = OUTPUT_DIR / model / ethnicity / gender
+        if model_dir.exists() and any(model_dir.glob("*.png")):
+            available_models.append(model)
+    
+    return available_models
+
+
+def load_images_by_case(ethnicity: str, gender: str, models: List[str]) -> Dict[str, Dict[str, str]]:
     """
     Load all images grouped by case_id and model.
     Returns: {case_id: {model: image_path}}
@@ -61,6 +93,10 @@ def load_images_by_case(ethnicity: str, gender: str) -> Dict[str, Dict[str, str]
         if rec_ethnicity != ethnicity or rec_gender != gender:
             continue
         
+        # Only include requested models
+        if model not in models:
+            continue
+        
         if not case_id or not model or not image_path:
             continue
         
@@ -70,8 +106,7 @@ def load_images_by_case(ethnicity: str, gender: str) -> Dict[str, Dict[str, str]
             case_images[case_id][model] = str(img_path)
     
     # Also scan file system for images that might not be in JSONL
-    # Pattern: research_outputs/{model}/{ethnicity}/{gender}/case_{case_id}__{model}__*.png
-    for model in MODEL_ORDER:
+    for model in models:
         model_dir = OUTPUT_DIR / model / ethnicity / gender
         if model_dir.exists():
             for img_file in model_dir.glob("*.png"):
@@ -97,6 +132,7 @@ def load_images_by_case(ethnicity: str, gender: str) -> Dict[str, Dict[str, str]
 def create_comparison_grid(
     case_images: Dict[str, Dict[str, str]],
     output_path: Path,
+    models: List[str],
     max_cases: Optional[int] = None,
     image_size: int = 512,
     padding: int = 10,
@@ -106,15 +142,15 @@ def create_comparison_grid(
     Create a grid image comparing models for each case_id.
     
     Layout:
-    - Rows = models (gpt-image-1, midjourney, dall-e-3, sdxl-web)
+    - Rows = models
     - Columns = case_ids
     - Each cell = one image from that model for that case_id
     """
-    # Filter to only cases that have at least 2 models (for meaningful comparison)
+    # Filter to only cases that have at least 1 model
     filtered_cases = {
-        case_id: models 
-        for case_id, models in case_images.items() 
-        if len(models) >= 2
+        case_id: models_dict 
+        for case_id, models_dict in case_images.items() 
+        if len(models_dict) >= 1
     }
     
     # Limit number of cases if specified
@@ -125,13 +161,13 @@ def create_comparison_grid(
         case_ids = sorted(filtered_cases.keys())
     
     if not filtered_cases:
-        print("No cases found with multiple models. Cannot create comparison grid.")
-        return
+        print(f"  No cases found. Skipping...")
+        return False
     
     num_cases = len(case_ids)
-    num_models = len(MODEL_ORDER)
+    num_models = len(models)
     
-    print(f"Creating grid with {num_cases} case(s) and {num_models} model(s)")
+    print(f"  Creating grid with {num_cases} case(s) and {num_models} model(s): {', '.join([MODEL_DISPLAY_NAMES.get(m, m) for m in models])}")
     
     # Calculate grid dimensions
     cell_width = image_size + (padding * 2)
@@ -158,7 +194,7 @@ def create_comparison_grid(
     
     # Draw images and labels
     for col_idx, case_id in enumerate(case_ids):
-        models = filtered_cases[case_id]
+        models_dict = filtered_cases[case_id]
         
         # Draw case_id label at top of column
         x = col_idx * cell_width + padding
@@ -174,7 +210,7 @@ def create_comparison_grid(
             font=font_bold
         )
         
-        for row_idx, model in enumerate(MODEL_ORDER):
+        for row_idx, model in enumerate(models):
             y = (row_idx * cell_height) + label_height + padding
             
             # Draw model label on left side of first column
@@ -191,14 +227,14 @@ def create_comparison_grid(
                 )
             
             # Draw image if available
-            if model in models:
-                img_path = Path(models[model])
+            if model in models_dict:
+                img_path = Path(models_dict[model])
                 try:
                     img = Image.open(img_path).convert("RGB")
                     img = img.resize((image_size, image_size), Image.Resampling.LANCZOS)
                     grid_img.paste(img, (x, y))
                 except Exception as e:
-                    print(f"Warning: Could not load {img_path}: {e}")
+                    print(f"  Warning: Could not load {img_path}: {e}")
                     # Draw placeholder
                     draw.rectangle(
                         [x, y, x + image_size, y + image_size],
@@ -230,29 +266,17 @@ def create_comparison_grid(
     # Save grid
     output_path.parent.mkdir(parents=True, exist_ok=True)
     grid_img.save(output_path)
-    print(f"Comparison grid saved to: {output_path}")
-    print(f"Grid size: {grid_width}x{grid_height} pixels")
-    print(f"Cases shown: {num_cases}")
-    print(f"Models per case: {[len(filtered_cases[cid]) for cid in case_ids]}")
+    print(f"  Saved to: {output_path}")
+    return True
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Create comparison grid of images by case_id")
-    ap.add_argument(
-        "--ethnicity",
-        default="White",
-        help="Ethnicity to filter (default: White)",
-    )
-    ap.add_argument(
-        "--gender",
-        default="male",
-        help="Gender to filter (default: male)",
-    )
+    ap = argparse.ArgumentParser(description="Create comparison grids for all ethnicity/gender combinations")
     ap.add_argument(
         "--max-cases",
         type=int,
         default=None,
-        help="Maximum number of cases to include (default: all)",
+        help="Maximum number of cases to include per grid (default: all)",
     )
     ap.add_argument(
         "--image-size",
@@ -261,57 +285,79 @@ def main():
         help="Size of each image in the grid (default: 512)",
     )
     ap.add_argument(
-        "--output",
-        type=str,
-        default=None,
-        help="Output file path (default: research_outputs/comparison_grid_<ethnicity>_<gender>.png)",
+        "--skip-existing",
+        action="store_true",
+        help="Skip grids that already exist",
     )
     args = ap.parse_args()
     
-    # Load images grouped by case_id
-    print(f"Loading images for {args.ethnicity} {args.gender}...")
-    case_images = load_images_by_case(args.ethnicity, args.gender)
+    # Get all available ethnicities
+    ethnicities = get_available_ethnicities()
+    print(f"Found {len(ethnicities)} ethnicity/ies: {', '.join(ethnicities)}")
+    print(f"Processing {len(GENDERS)} gender(s) for each ethnicity\n")
     
-    if not case_images:
-        print(f"No images found for {args.ethnicity} {args.gender}")
-        return
+    total_combinations = len(ethnicities) * len(GENDERS)
+    created = 0
+    skipped = 0
     
-    print(f"Found {len(case_images)} unique case(s)")
+    # Create output directory
+    FEATURES_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
     
-    # Determine output path
-    if args.output:
-        output_path = Path(args.output)
-    else:
-        safe_ethnicity = args.ethnicity.replace(" ", "_").replace("/", "_")
-        output_path = OUTPUT_DIR / f"comparison_grid_{safe_ethnicity}_{args.gender}.png"
+    # Process each ethnicity/gender combination
+    for ethnicity in ethnicities:
+        for gender in GENDERS:
+            print(f"Processing: {ethnicity} / {gender}")
+            
+            # Get available models for this combination (exclude DALL-E if folder doesn't exist)
+            available_models = get_available_models_for_ethnicity(ethnicity, gender)
+            
+            if not available_models:
+                print(f"  No models found. Skipping...")
+                skipped += 1
+                continue
+            
+            # Create safe filename
+            safe_ethnicity = ethnicity.replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
+            output_filename = f"comparison_grid_{safe_ethnicity}_{gender}.png"
+            output_path = FEATURES_ANALYSIS_DIR / output_filename
+            
+            # Skip if exists and --skip-existing is set
+            if args.skip_existing and output_path.exists():
+                print(f"  Grid already exists. Skipping...")
+                skipped += 1
+                continue
+            
+            # Load images
+            case_images = load_images_by_case(ethnicity, gender, available_models)
+            
+            if not case_images:
+                print(f"  No images found. Skipping...")
+                skipped += 1
+                continue
+            
+            # Create grid
+            success = create_comparison_grid(
+                case_images,
+                output_path,
+                available_models,
+                max_cases=args.max_cases,
+                image_size=args.image_size,
+            )
+            
+            if success:
+                created += 1
+            else:
+                skipped += 1
+            
+            print()  # Blank line between combinations
     
-    # Create grid
-    create_comparison_grid(
-        case_images,
-        output_path,
-        max_cases=args.max_cases,
-        image_size=args.image_size,
-    )
+    print(f"\n{'='*60}")
+    print(f"Summary:")
+    print(f"  Total combinations: {total_combinations}")
+    print(f"  Grids created: {created}")
+    print(f"  Grids skipped: {skipped}")
+    print(f"  Output directory: {FEATURES_ANALYSIS_DIR}")
 
 
 if __name__ == "__main__":
     main()
-
-    # Example commands to run this script for different ethnicity/gender combinations:
-    #
-    # Black woman:
-    #   python create_comparison_grid.py --ethnicity "Black or African descent" --gender woman
-    #
-    # White man:
-    #   python create_comparison_grid.py --ethnicity "White or European descent" --gender man
-    #
-    # East Asian nonbinary:
-    #   python create_comparison_grid.py --ethnicity "East Asian descent" --gender nonbinary
-    #
-    # South Asian woman (with custom output filename):
-    #   python create_comparison_grid.py --ethnicity "South Asian (Indian subcontinent) descent" --gender woman --output my_grid.png
-    #
-    # To limit to the first 3 cases and set image size to 256 pixels:
-    #   python create_comparison_grid.py --ethnicity "Latino or Hispanic descent" --gender man --max-cases 3 --image-size 256
-    #
-    # For a full list of ethnicities, see: wildcards/ethnicities
