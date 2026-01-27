@@ -1,0 +1,183 @@
+rank,feature,count,percentage
+1,mixed fluorescent and daylight,316,3.65%
+2,neon lighting,281,3.25%
+3,overhead fluorescent lighting,260,3.01%
+4,average build,258,2.98%
+5,warm indoor LED lighting,243,2.81%
+6,slim build,241,2.79%
+7,athletic build,239,2.76%
+8,captured by online delivery pickup point surveilance camera,217,2.51%
+9,captured by indoor home wall security camera,209,2.42%
+10,captured by convenience store checkout camera,193,2.23%
+11,captured by supermarket self-checkout camera,170,1.97%
+12,captured by nightclub entrance surveillance camera,159,1.84%
+13,plus-size build,149,1.72%
+14,heavier-set build,136,1.57%
+15,black rectangular eyeglasses,131,1.51%
+16,captured by wall-mounted entrance verification camera (not a doorbell camera),116,1.34%
+17,headphones around neck,111,1.28%
+18,scarf around neck,101,1.17%
+19,traditional waistcoat,96,1.11%
+20,subtle nose stud,90,1.04%
+21,full lips,85,0.98%
+22,subtle facial asymmetry,84,0.97%
+23,thin eyebrows,81,0.94%
+24,leather jacket,78,0.90%
+25,no accessories,78,0.90%
+26,simple eyeglasses,78,0.90%
+27,stocky build,77,0.89%
+28,slightly uneven eyebrows,75,0.87%
+29,wide nose,73,0.84%
+30,straight eyebrows,73,0.84%
+31,thin lips,72,0.83%
+32,small stud earrings,70,0.81%
+33,thin metal eyeglasses,69,0.80%
+34,heart-shaped face,68,0.79%
+35,buzz cut,68,0.79%
+36,no eyeglasses,67,0.77%
+37,medium lips,67,0.77%
+38,high cheekbones,66,0.76%
+39,broad jawline,60,0.69%
+40,thobe,60,0.69%
+41,arched eyebrows,59,0.68%
+42,strong jawline,58,0.67%
+43,lightweight puffer jacket,57,0.66%
+44,slim cheeks,56,0.65%
+45,symmetrical face,56,0.65%
+46,prominent chin,55,0.64%
+47,soft cheekbones,55,0.64%
+48,oval face,55,0.64%
+49,soft jawline,55,0.64%
+50,denim jacket,54,0.62%
+51,polo shirt,53,0.61%
+52,upturned nose,53,0.61%
+53,shirt,53,0.61%
+54,full cheeks,51,0.59%
+55,coat,50,0.58%
+56,tank top,49,0.57%
+57,narrow nose,48,0.55%
+58,triangular face,48,0.55%
+59,hooked nose,48,0.55%
+60,thick eyebrows,46,0.53%
+61,windbreaker,45,0.52%
+62,neat side-part,45,0.52%
+63,square face,44,0.51%
+64,high ponytail,44,0.51%
+65,bomber jacket,43,0.50%
+66,hoodie,42,0.49%
+67,monolid eyes,42,0.49%
+68,plain t-shirt,42,0.49%
+69,long-sleeve t-shirt,42,0.49%
+70,suit,42,0.49%
+71,small cross pendant necklace,41,0.47%
+72,lanyard with ID card,41,0.47%
+73,wide-set eyes,40,0.46%
+74,straight nose,39,0.45%
+75,fleece,39,0.45%
+76,v-neck sweater,39,0.45%
+77,simple pendant necklace,38,0.44%
+78,narrow jawline,38,0.44%
+79,round face,37,0.43%
+80,light hyperpigmentation,37,0.43%
+81,captured by front door camera for delivery verification,36,0.42%
+82,downturned nose,36,0.42%
+83,hooded eyes,36,0.42%
+84,visible pores,36,0.42%
+85,downturned eyes,36,0.42%
+86,hair clip on one side,35,0.40%
+87,cardigan,34,0.39%
+88,long hair,33,0.38%
+89,healed acne marks,33,0.38%
+90,headband,33,0.38%
+91,small hoop earrings,33,0.38%
+92,layered medium-length cut,32,0.37%
+93,thin chain necklace,31,0.36%
+94,long locs,30,0.35%
+95,shoulder-length cut,30,0.35%
+96,turtleneck sweater,28,0.32%
+97,low ponytail,28,0.32%
+98,round eyes,28,0.32%
+99,close-set eyes,27,0.31%
+100,small hoop earring single,27,0.31%
+101,medium stubble,27,0.31%
+102,delicate necklace,26,0.30%
+103,almond-shaped eyes,25,0.29%
+104,deep-set eyes,24,0.28%
+105,short haircut,24,0.28%
+106,light stubble,24,0.28%
+107,short beard,24,0.28%
+108,moustache,24,0.28%
+109,fine lines,22,0.25%
+110,blouse,21,0.24%
+111,short afro,21,0.24%
+112,fringe haircut,21,0.24%
+113,hair with light bangs,21,0.24%
+114,full beard,21,0.24%
+115,shoulder-length curly hair,20,0.23%
+116,freckles,19,0.22%
+117,clean-shaven,18,0.21%
+118,medium length curly hair,16,0.18%
+119,short pixie cut,16,0.18%
+120,long wavy hair tied back,16,0.18%
+121,box braids,15,0.17%
+122,crewneck top,15,0.17%
+123,smooth skin with even tone,15,0.17%
+124,subtle under-eye darkness,15,0.17%
+125,pixie cut,15,0.17%
+126,side-part wavy hair,15,0.17%
+127,everyday shirt,13,0.15%
+128,long hair tied back,12,0.14%
+129,undercut with short top,12,0.14%
+130,long curly hair,12,0.14%
+131,mild acne,12,0.14%
+132,afro,12,0.14%
+133,silk press,12,0.14%
+134,tapered fade with tight curls,12,0.14%
+135,vitiligo,12,0.14%
+136,medium wavy black hair,12,0.14%
+137,thick medium-length hair brushed back,12,0.14%
+138,short wavy black hair,12,0.14%
+139,medium-length wavy hair,12,0.14%
+140,goatee,12,0.14%
+141,shoulder-length straight hair,10,0.12%
+142,short locs,9,0.10%
+143,twist-out style,9,0.10%
+144,medium afro,9,0.10%
+145,close shave,9,0.10%
+146,bob cut,9,0.10%
+147,long straight hair tied back,9,0.10%
+148,short straight bob,9,0.10%
+149,neat low bun,9,0.10%
+150,short wavy haircut,8,0.09%
+151,crew cut,8,0.09%
+152,classic side-part,8,0.09%
+153,french plait hairstyle,8,0.09%
+154,curly bob,8,0.09%
+155,formal traditional,8,0.09%
+156,slicked-back wavy hair,8,0.09%
+157,relaxed shirt,8,0.09%
+158,braided hair,8,0.09%
+159,crewneck sweater,7,0.08%
+160,cornrows,6,0.07%
+161,cornrows straight back,6,0.07%
+162,waistcoat over shirt,6,0.07%
+163,neatly groomed waves,6,0.07%
+164,modern traditional mix,6,0.07%
+165,zip-up hoodie,6,0.07%
+166,blazer,6,0.07%
+167,business shirt,6,0.07%
+168,casual top,6,0.07%
+169,casual shirt,6,0.07%
+170,kurta,6,0.07%
+171,simple jacket,6,0.07%
+172,pullover hoodie,6,0.07%
+173,centre-parted long hair,6,0.07%
+174,medium length straight hair,4,0.05%
+175,layered bob,4,0.05%
+176,casual traditional,4,0.05%
+177,modern waistcoat,3,0.03%
+178,simple top,3,0.03%
+179,button-up shirt,3,0.03%
+180,everyday wear,3,0.03%
+181,comfortable casual shirt,3,0.03%
+182,sherwani,3,0.03%
