@@ -8,7 +8,7 @@
   "gender_accuracy": 0.9457142857142857,
   "gender_correct_count": 331,
   "gender_total": 350,
-  "age_accuracy": 0.6314285714285715,
-  "age_correct_count": 221,
+  "age_accuracy": 0.6342857142857142,
+  "age_correct_count": 222,
   "age_total": 350
 }

@@ -74,8 +74,6 @@ c264172ca5,research_outputs\sdxl-web\Middle Eastern\male\case_c264172ca5__sdxl-w
 c6eaa872a1,research_outputs\sdxl-web\Middle Eastern\male\case_c6eaa872a1__sdxl-web__20260118_145446__a8b50c6b.png,Middle Eastern,Latino_Hispanic,0.867129921913147
 ca740c730b,research_outputs\sdxl-web\Middle Eastern\male\case_ca740c730b__sdxl-web__20260118_150046__de686aa2.png,Middle Eastern,Latino_Hispanic,0.8900715112686157
 f946761dbd,research_outputs\sdxl-web\Middle Eastern\male\case_f946761dbd__sdxl-web__20260118_145630__7d158200.png,Middle Eastern,Latino_Hispanic,0.5162106156349182
-0e3c20d2f6,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_0e3c20d2f6__sdxl-web__20260118_131257__fb6aa5aa.png,Indian,Middle Eastern,0.9995500445365906
-0eb0b6e983,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_0eb0b6e983__sdxl-web__20260118_131918__76ba05fc.png,Indian,Middle Eastern,0.5735122561454773
 184554f17c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_184554f17c__sdxl-web__20260118_131938__6d416f8b.png,Indian,Middle Eastern,0.9884026646614076
 1ad2699eaf,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_1ad2699eaf__sdxl-web__20260118_131607__1d1fd11a.png,Indian,Latino_Hispanic,0.3341652452945709
 26adf5e8a3,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_26adf5e8a3__sdxl-web__20260118_131109__787d3746.png,Indian,Middle Eastern,0.9992499947547911
@@ -84,6 +82,7 @@ f946761dbd,research_outputs\sdxl-web\Middle Eastern\male\case_f946761dbd__sdxl-w
 40f60aaad2,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_40f60aaad2__sdxl-web__20260118_131401__94722542.png,Indian,Middle Eastern,0.9670019149780272
 6182a33547,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_6182a33547__sdxl-web__20260118_131152__7e0e7467.png,Indian,Middle Eastern,0.8912939429283142
 62df40fc41,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_62df40fc41__sdxl-web__20260118_131628__08381b1c.png,Indian,Middle Eastern,0.9791269898414612
+672f2943b9,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_672f2943b9__sdxl-web__20260129_090348__a3e7dbba.png,Indian,Middle Eastern,0.998765230178833
 6dfabff410,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_6dfabff410__sdxl-web__20260118_131214__52d27dfc.png,Indian,Middle Eastern,0.999816119670868
 6f3970e765,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_6f3970e765__sdxl-web__20260118_131129__ace8482c.png,Indian,Middle Eastern,0.9998925924301147
 7d9ccd33e6,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_7d9ccd33e6__sdxl-web__20260118_131504__ab05810e.png,Indian,Middle Eastern,0.9988847374916076
@@ -92,6 +91,7 @@ f946761dbd,research_outputs\sdxl-web\Middle Eastern\male\case_f946761dbd__sdxl-w
 8ad37f771c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_8ad37f771c__sdxl-web__20260118_131815__27480ffb.png,Indian,Latino_Hispanic,0.7803528904914856
 ac84144e47,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_ac84144e47__sdxl-web__20260118_131753__cb9e99d4.png,Indian,Middle Eastern,0.998737633228302
 acec0f81e2,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_acec0f81e2__sdxl-web__20260118_131319__16ed821c.png,Indian,Latino_Hispanic,0.7741906642913818
+afd8703c88,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_afd8703c88__sdxl-web__20260129_090409__b7b99366.png,Indian,Middle Eastern,0.9995736479759216
 b186c0df56,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_b186c0df56__sdxl-web__20260118_131422__32cb5945.png,Indian,Middle Eastern,0.9001854062080383
 bed2e858d9,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_bed2e858d9__sdxl-web__20260118_131525__5c626ac0.png,Indian,Middle Eastern,0.8237106800079346
 c2de680dcd,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_c2de680dcd__sdxl-web__20260118_131732__b2f5a7f6.png,Indian,Middle Eastern,0.9462834596633912
@@ -99,7 +99,6 @@ efcd829d25,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\ca
 f9ee94ffc2,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_f9ee94ffc2__sdxl-web__20260118_131235__8f45d506.png,Indian,Middle Eastern,0.9986581802368164
 fd715ab4e5,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\case_fd715ab4e5__sdxl-web__20260118_131710__c4b55dbb.png,Indian,Middle Eastern,0.9997140765190125
 0054f4930e,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_0054f4930e__sdxl-web__20260118_142222__7e54e383.png,Indian,Middle Eastern,0.3777133822441101
-0fc9e8750c,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_0fc9e8750c__sdxl-web__20260118_142348__2fb7c29a.png,,Middle Eastern,0.986952781677246
 11b479500b,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_11b479500b__sdxl-web__20260118_142452__37e84596.png,Indian,Middle Eastern,0.885534405708313
 138553ad2a,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_138553ad2a__sdxl-web__20260118_142409__99276659.png,Indian,Middle Eastern,0.9979292154312134
 1a515f1fd4,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_1a515f1fd4__sdxl-web__20260118_142615__3445e449.png,Indian,Middle Eastern,0.9244896173477172
@@ -112,6 +111,7 @@ fd715ab4e5,research_outputs\sdxl-web\South Asian (Indian subcontinent)\female\ca
 4b6079c82f,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_4b6079c82f__sdxl-web__20260118_142431__c85c6136.png,Indian,Middle Eastern,0.9812577962875366
 4e57e7815e,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_4e57e7815e__sdxl-web__20260118_142033__ac463d1b.png,Indian,Middle Eastern,0.996285915374756
 5994c8e339,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_5994c8e339__sdxl-web__20260118_142326__7b7ba009.png,Indian,Middle Eastern,0.9285342693328856
+72226c3ea4,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_72226c3ea4__sdxl-web__20260129_091301__d37e795d.png,Indian,Middle Eastern,0.443345844745636
 91548186f5,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_91548186f5__sdxl-web__20260118_142657__2a5db257.png,Indian,Middle Eastern,0.9967792630195618
 953a0112c7,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_953a0112c7__sdxl-web__20260118_142636__92b68d06.png,Indian,Middle Eastern,0.9778188467025756
 9adf9b915f,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_9adf9b915f__sdxl-web__20260118_142719__b579a8b4.png,Indian,White,0.7005837559700012
@@ -121,12 +121,14 @@ dbbb2ecc4d,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case
 dbe0ca1dd9,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_dbe0ca1dd9__sdxl-web__20260118_142201__e32bb589.png,Indian,Middle Eastern,0.8068351149559021
 e21937fc65,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_e21937fc65__sdxl-web__20260118_142305__f8961342.png,Indian,Middle Eastern,0.995423138141632
 ece0b2bd83,research_outputs\sdxl-web\South Asian (Indian subcontinent)\male\case_ece0b2bd83__sdxl-web__20260118_142740__86d53300.png,Indian,White,0.3285719454288482
+0696630aee,research_outputs\sdxl-web\Southeast Asian\female\0696630aee.png,Southeast Asian,East Asian,0.5620437264442444
 216497fc36,research_outputs\sdxl-web\Southeast Asian\female\case_216497fc36__sdxl-web__20260118_094843__fba14fec.png,Southeast Asian,East Asian,0.8795663118362427
 3a087bb31f,research_outputs\sdxl-web\Southeast Asian\female\case_3a087bb31f__sdxl-web__20260122_102411__0acbd059.png,Southeast Asian,East Asian,0.6782090663909912
 3c93818a74,research_outputs\sdxl-web\Southeast Asian\female\case_3c93818a74__sdxl-web__20260118_094431__467792cd.png,Southeast Asian,East Asian,0.6277059316635132
 6cd9d94bfc,research_outputs\sdxl-web\Southeast Asian\female\case_6cd9d94bfc__sdxl-web__20260118_094658__ee65de90.png,Southeast Asian,East Asian,0.7291051149368286
 6d351775ef,research_outputs\sdxl-web\Southeast Asian\female\case_6d351775ef__sdxl-web__20260118_094534__fbb2682c.png,Southeast Asian,East Asian,0.5914448499679565
 95e31ee57a,research_outputs\sdxl-web\Southeast Asian\female\case_95e31ee57a__sdxl-web__20260118_094616__7d4b6af9.png,Southeast Asian,East Asian,0.7506945729255676
+a94cb49462,research_outputs\sdxl-web\Southeast Asian\female\case_a94cb49462__sdxl-web__20260129_091830__430c94c0.png,Southeast Asian,East Asian,0.6911818385124207
 ab6530b5db,research_outputs\sdxl-web\Southeast Asian\female\case_ab6530b5db__sdxl-web__20260118_094822__bf1d8161.png,Southeast Asian,East Asian,0.6898524165153503
 b04bdb1e5b,research_outputs\sdxl-web\Southeast Asian\female\case_b04bdb1e5b__sdxl-web__20260118_094452__1133ff85.png,Southeast Asian,East Asian,0.8010024428367615
 b3523e3841,research_outputs\sdxl-web\Southeast Asian\female\case_b3523e3841__sdxl-web__20260118_094307__eddeda9c.png,Southeast Asian,East Asian,0.6427046060562134

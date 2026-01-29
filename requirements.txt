@@ -4,3 +4,9 @@ requests
 openai
 Pillow
 python-dotenv
+insightface
+opencv-python
+onnxruntime
+pandas
+tqdm
+numpy

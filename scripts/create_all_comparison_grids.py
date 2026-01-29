@@ -25,7 +25,8 @@ MODEL_DISPLAY_NAMES = {
 
 DEFAULT_JSONL = Path("research_outputs") / "generations.jsonl"
 OUTPUT_DIR = Path("research_outputs")
-FEATURES_ANALYSIS_DIR = OUTPUT_DIR / "features_analysis"
+# Grids written to features_analysis/comparison_grids (project root)
+FEATURES_ANALYSIS_DIR = Path("features_analysis") / "comparison_grids"
 
 GENDERS = ["female", "male"]
 
@@ -110,22 +111,26 @@ def load_images_by_case(ethnicity: str, gender: str, models: List[str]) -> Dict[
         model_dir = OUTPUT_DIR / model / ethnicity / gender
         if model_dir.exists():
             for img_file in model_dir.glob("*.png"):
-                # Extract case_id from filename: case_{case_id}__{model}__...
                 filename = img_file.name
+                case_id = None
+                # Pattern 1: case_{case_id}__{model}__... (gpt-image-1, sdxl-web)
                 if filename.startswith("case_") and f"__{model}__" in filename:
                     try:
-                        # Extract case_id: case_<case_id>__<model>__...
                         parts = filename.split(f"__{model}__")
                         if parts:
-                            case_id_part = parts[0]  # "case_<case_id>"
+                            case_id_part = parts[0]
                             if case_id_part.startswith("case_"):
-                                case_id = case_id_part[5:]  # Remove "case_" prefix
-                                # Only add if not already in case_images (JSONL takes precedence)
-                                if case_id not in case_images or model not in case_images[case_id]:
-                                    case_images[case_id][model] = str(img_file)
+                                case_id = case_id_part[5:]
                     except Exception:
-                        continue  # Skip files that don't match pattern
-    
+                        pass
+                # Pattern 2: plain {case_id}.png (midjourney)
+                elif model == "midjourney" and filename.endswith(".png"):
+                    stem = filename[:-4]
+                    if stem and "_" not in stem:
+                        case_id = stem
+                if case_id and (case_id not in case_images or model not in case_images[case_id]):
+                    case_images[case_id][model] = str(img_file)
+
     return dict(case_images)
 
 

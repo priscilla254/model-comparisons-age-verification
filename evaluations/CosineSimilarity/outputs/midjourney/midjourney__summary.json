@@ -1,0 +1,18 @@
+{
+  "n_images_with_embeddings": 346,
+  "n_pairs": 59685,
+  "pairwise_mean": 0.07498575747013092,
+  "pairwise_median": 0.06614693254232407,
+  "pairwise_std": 0.0793350487947464,
+  "pairwise_p95": 0.22071754932403564,
+  "pairwise_p99": 0.31335437297821045,
+  "pct_pairs_gt_0p75": 0.0,
+  "pct_pairs_gt_0p80": 0.0,
+  "pct_pairs_gt_0p85": 0.0,
+  "model": "midjourney",
+  "n_images_total": 350,
+  "n_embeddings_success": 346,
+  "embedding_success_rate": 0.9885714285714285,
+  "ctx_id": 0,
+  "det_size": 640
+}

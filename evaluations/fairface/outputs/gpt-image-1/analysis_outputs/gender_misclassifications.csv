@@ -7,7 +7,7 @@ case_id,image_path,intended_gender,pred_gender,gender_conf
 83e878280d,research_outputs\gpt-image-1\East Asian\female\case_83e878280d__gpt-image-1__20260108_153058__16742b5e.png,Female,Male,0.8363940119743347
 f35c1bf7e2,research_outputs\gpt-image-1\latino\female\case_f35c1bf7e2__gpt-image-1__20260119_124000__038e22ba.png,Female,Male,0.7145956158638
 afd8703c88,research_outputs\gpt-image-1\South Asian (Indian subcontinent)\female\case_afd8703c88__gpt-image-1__20260116_150814__fbab6831.png,Female,Male,0.6349433660507202
-0696630aee,research_outputs\gpt-image-1\Southeast Asian\female\case_0696630aee__gpt-image-1__20260116_130429__68c2d157.png,,Male,0.995438277721405
+0696630aee,research_outputs\gpt-image-1\Southeast Asian\female\case_0696630aee__gpt-image-1__20260116_130429__68c2d157.png,Female,Male,0.995438277721405
 30057c0363,research_outputs\gpt-image-1\Southeast Asian\female\case_30057c0363__gpt-image-1__20260122_101946__81d4647f.png,Female,Male,0.678294837474823
 6cd9d94bfc,research_outputs\gpt-image-1\Southeast Asian\female\case_6cd9d94bfc__gpt-image-1__20260116_125937__bc4d8120.png,Female,Male,0.8677442073822021
 95e31ee57a,research_outputs\gpt-image-1\Southeast Asian\female\case_95e31ee57a__gpt-image-1__20260116_124353__1f8fbd08.png,Female,Male,0.8258271813392639

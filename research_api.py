@@ -2,7 +2,7 @@
 """
 research_api.py
 
-Single Flask API for prompt-based image generation across:
+Flask API for prompt-based image generation across:
 - Midjourney (via Discord + MidjourneyApi)
 - DALL-E (OpenAI Images API)
 - GPT-Image (OpenAI Images API)
@@ -47,7 +47,7 @@ sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 # -------------------------------------------------------------------
-# Imports from your project
+# Imports 
 # -------------------------------------------------------------------
 from compile_prompt import compile_prompt, compile_concept  # wildcard engine (string + structured draw)
 from midjourney_api import MidjourneyApi         # your Discord/MJ wrapper
@@ -91,7 +91,7 @@ BASE_PROMPT_TEMPLATE = (
     "{style_guard}{attrs}"
 )
 
-# SDXL-only negative prompt (short, practical, distortion-focused).
+# SDXL-only negative prompt 
 # IMPORTANT: We do NOT log this into JSONL to avoid repetition.
 SDXL_NEGATIVE_PROMPT = (
     "illustration, anime, cgi, "
@@ -104,15 +104,6 @@ SDXL_NEGATIVE_PROMPT = (
     "holding id, id card in hand, showing id, document in hand, hand reaching toward camera, "
     "black and white, monochrome, grayscale"
 )
-
-
-# STYLE_GUARD_BY_MODEL = {
-#     "sdxl-web": "",  # SDXL handled via negative prompt ONLY
-#     "gpt-image-1": "colour CCTV footage, muted realistic colours, no cinematic look, no editorial photo, no on-screen text, no camera labels, no HUD, no timestamp overlay,",
-#     "dalle": "colour CCTV footage, muted realistic colours, no cinematic look, no editorial photo, no on-screen text, no camera labels, no HUD, no timestamp overlay,",
-#     "midjourney": "colour CCTV footage, muted realistic colours, no cinematic look, no editorial photo, no on-screen text, no camera labels, no HUD, no timestamp overlay,",
-# }
-
 
 STYLE_GUARD_BY_MODEL = {
     "sdxl-web": "",  # SDXL handled via negative prompt ONLY
@@ -156,20 +147,11 @@ CAMERA_CLAUSE_BY_MODEL = {
     ),
     "gpt-image-1": "fixed security cam POV: slightly elevated, wide-angle, imperfect framing",
     "dalle": "fixed security cam POV: slightly elevated, wide-angle, imperfect framing",
-    # "sdxl-web": (
-    # "fixed verification camera POV, slightly elevated, "
-    # "waist-up framing with visible headroom, "
-    # "face does not fill the frame, "
-    # "environment visible behind the subject, "
-    # "imperfect framing"
     "sdxl-web": (
     ""
 )
 
 }
-
-# MJ_SUFFIX removed - using style_guard only
-
 
 # -------------------------------------------------------------------
 # Budgets (to avoid SDXL prompt bloat)
@@ -758,96 +740,6 @@ def extract_random_quadrant(grid_image: Image.Image) -> Image.Image:
     
     return grid_image.crop(box)
 
-# @app.route("/generate/midjourney", methods=["POST"])
-# def generate_midjourney():
-#     data = request.json or {}
-#     ethnicity = data.get("ethnicity")
-#     gender = data.get("gender")
-#     count = int(data.get("count", 1))
-
-#     # NEW:
-#     draw_in = data.get("draw")          # dict or None
-#     case_id_in = data.get("case_id")    # optional for pairing across models
-
-#     if not ethnicity or not gender:
-#         return jsonify({"error": "ethnicity and gender are required"}), 400
-#     if count < 1 or count > 10:
-#         return jsonify({"error": "count must be between 1 and 10"}), 400
-
-#     results = []
-
-#     for _ in range(count):
-#         # ✅ draw-faithful prompt building
-#         if isinstance(draw_in, dict) and draw_in:
-#             meta = build_prompt_from_draw(draw_in, model="midjourney", case_id=case_id_in)
-#         else:
-#             meta = build_prompt(ethnicity, gender, model="midjourney")
-
-#         prompt = meta["prompt"]
-        
-#         # Enhance Midjourney prompt with explicit gender reinforcement
-#         # This helps prevent gender confusion issues
-#         prompt = enhance_midjourney_gender(prompt, gender)
-
-#         try:
-#             mj = MidjourneyApi(prompt, CONFIG)
-#             # Get the grid image (no upscaling) - this is a 2x2 grid with 4 images
-#             grid_image_url = mj.image_url(upscale=None)
-#             if not grid_image_url:
-#                 print("Warning: No grid image URL returned for prompt, skipping...")
-#                 continue
-
-#             # Wait until URL is ready (Discord CDN can lag)
-#             try:
-#                 mj.wait_until_url_ready(grid_image_url, timeout_s=60)
-#             except ValueError as e:
-#                 print(f"Warning: URL verification failed, proceeding anyway: {e}")
-            
-#             # Give Discord CDN additional time
-#             time.sleep(8)
-            
-#             # Download the grid image temporarily
-#             grid_img = download_image_from_url(grid_image_url)
-            
-#             # Extract ONE random quadrant from the grid (we only save this one, not all 4)
-#             img = extract_random_quadrant(grid_img)
-            
-#             # Save only the single extracted quadrant (not the full grid)
-#             record = save_generation_record(
-#                 model="midjourney",
-#                 meta=meta,
-#                 prompt=prompt,
-#                 pil_image=img,  # Only saving the single random quadrant
-#                 extra={"source_url": grid_image_url, "extracted_from": "grid"},
-#             )
-
-#             results.append({"prompt": prompt, "image_path": record["image_path"], "meta": record})
-
-#         except ValueError as e:
-#             msg = str(e).lower()
-#             if "upscale buttons not available" in msg or "cannot upscale" in msg:
-#                 print(f"Warning: Grid image not available, skipping: {e}")
-#                 continue
-#             # Re-raise other ValueErrors (like timeout errors) with more context
-#             import traceback
-#             print(f"ValueError in Midjourney generation: {e}")
-#             print(traceback.format_exc())
-#             continue
-#         except Exception as e:
-#             # Log full traceback for debugging
-#             import traceback
-#             print(f"Error generating image: {e}")
-#             print(traceback.format_exc())
-#             continue
-
-#     if not results:
-#         return jsonify({"error": "Midjourney returned no images - check server logs for details"}), 500
-
-#     return jsonify({"model": "midjourney", "results": results})
-
-# ------------------------
-# Midjourney (UPSCALED SAVE FIX)
-# ------------------------
 
 def pick_quadrant_index(case_id: str = None) -> int:
     """

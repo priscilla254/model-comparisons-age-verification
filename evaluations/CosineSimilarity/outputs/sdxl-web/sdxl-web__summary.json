@@ -1,0 +1,18 @@
+{
+  "n_images_with_embeddings": 342,
+  "n_pairs": 58311,
+  "pairwise_mean": 0.050239983946084976,
+  "pairwise_median": 0.04121661186218262,
+  "pairwise_std": 0.08058890700340271,
+  "pairwise_p95": 0.1975497305393219,
+  "pairwise_p99": 0.3014618158340454,
+  "pct_pairs_gt_0p75": 0.0,
+  "pct_pairs_gt_0p80": 0.0,
+  "pct_pairs_gt_0p85": 0.0,
+  "model": "sdxl-web",
+  "n_images_total": 350,
+  "n_embeddings_success": 342,
+  "embedding_success_rate": 0.9771428571428571,
+  "ctx_id": 0,
+  "det_size": 640
+}

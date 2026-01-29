@@ -405,35 +405,6 @@ Images that failed during embedding extraction:
 
 - **`cosine_by_ethnicity.py`**: Use when you want to analyze identity collapse **within specific demographic groups**. Essential for identifying potential biases where certain ethnicities show more identity collapse than others.
 
-## Integration with Other Evaluations
 
-The cosine similarity results can be combined with other evaluations:
 
-- **FairFace**: Compare similarity scores with prediction accuracy
-- **OFIQ**: Check if low-quality images have different similarity patterns
-- **Metadata**: Correlate similarity with intended ethnicity/gender/age
 
-Example:
-```python
-import pandas as pd
-import json
-
-# Load all-vs-all cosine similarity results
-nn_df = pd.read_csv("evaluations/CosineSimilarity/outputs/gpt-image-1/gpt-image-1__nearest_neighbors.csv")
-summary = json.load(open("evaluations/CosineSimilarity/outputs/gpt-image-1/gpt-image-1__summary.json"))
-
-# Load ethnicity-based similarity results
-ethnicity_df = pd.read_csv("evaluations/CosineSimilarity/outputs/gpt-image-1/ethnicity_similarities.csv")
-ethnicity_summary = json.load(open("evaluations/CosineSimilarity/outputs/gpt-image-1/ethnicity_similarities__summary.json"))
-
-# Load FairFace predictions
-fairface_df = pd.read_csv("evaluations/fairface/outputs/gpt-image-1/fairface_predictions.csv")
-
-# Analyze: Do high-similarity pairs have similar FairFace predictions?
-# (Merge on image paths and compare pred_race, pred_gender, etc.)
-
-# Analyze: Compare identity collapse by ethnicity
-for ethnicity, stats in ethnicity_summary.items():
-    if ethnicity != '_metadata':
-        print(f"{ethnicity}: {stats['pct_above_0.75']:.1f}% pairs above 0.75 similarity")
-```

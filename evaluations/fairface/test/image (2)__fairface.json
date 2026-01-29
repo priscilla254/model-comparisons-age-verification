@@ -1,0 +1,10 @@
+{
+  "image_path": "evaluations\\fairface\\test\\image (2).png",
+  "face_detected": 1,
+  "pred_race": "White",
+  "race_conf": 0.9998915195465088,
+  "pred_gender": "Female",
+  "gender_conf": 0.999794065952301,
+  "pred_age_group": "10-19",
+  "age_conf": 0.6853679418563843
+}

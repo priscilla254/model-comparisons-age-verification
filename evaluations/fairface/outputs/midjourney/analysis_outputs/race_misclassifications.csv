@@ -1,7 +1,6 @@
 case_id,image_path,intended_ethnicity,pred_race,race_conf
 22f8379115,research_outputs\midjourney\Black or African descent\female\case_22f8379115__midjourney__20260111_121651__aa01098c.png,Black,Southeast Asian,0.5431776642799377
 3213a2c8b9,research_outputs\midjourney\Black or African descent\female\case_3213a2c8b9__midjourney__20260111_122939__ee7ca7b1.png,Black,Indian,0.3676600754261017
-3e3fb96aab,research_outputs\midjourney\Black or African descent\female\case_3e3fb96aab__midjourney__20260111_120705__178183d5.png,Black,White,0.8252358436584473
 7513320aaf,research_outputs\midjourney\Black or African descent\female\case_7513320aaf__midjourney__20260111_121750__333aaa41.png,Black,Middle Eastern,0.8585702180862427
 81f90c0e65,research_outputs\midjourney\Black or African descent\female\case_81f90c0e65__midjourney__20260111_121254__cc76fc63.png,Black,Indian,0.4096539318561554
 0dfdedcb09,research_outputs\midjourney\East Asian\female\case_0dfdedcb09__midjourney__20260125_135943__0d302879.png,East Asian,Southeast Asian,0.5045968294143677
@@ -134,11 +133,11 @@ dbbb2ecc4d,research_outputs\midjourney\South Asian (Indian subcontinent)\male\db
 dbe0ca1dd9,research_outputs\midjourney\South Asian (Indian subcontinent)\male\dbe0ca1dd9.png,Indian,Middle Eastern,0.982945680618286
 e21937fc65,research_outputs\midjourney\South Asian (Indian subcontinent)\male\e21937fc65.png,Indian,Middle Eastern,0.7532065510749817
 ece0b2bd83,research_outputs\midjourney\South Asian (Indian subcontinent)\male\ece0b2bd83.png,Indian,Middle Eastern,0.969306230545044
+0696630aee,research_outputs\midjourney\Southeast Asian\female\0696630aee.png,Southeast Asian,East Asian,0.5620437264442444
 216497fc36,research_outputs\midjourney\Southeast Asian\female\216497fc36.png,Southeast Asian,East Asian,0.5472025275230408
 30057c0363,research_outputs\midjourney\Southeast Asian\female\30057c0363.png,Southeast Asian,East Asian,0.7123541235923767
 3a087bb31f,research_outputs\midjourney\Southeast Asian\female\3a087bb31f.png,Southeast Asian,East Asian,0.7778573632240295
 3c93818a74,research_outputs\midjourney\Southeast Asian\female\3c93818a74.png,Southeast Asian,East Asian,0.4206108152866363
-3fba7cb945,research_outputs\midjourney\Southeast Asian\female\3fba7cb945.png,Southeast Asian,East Asian,0.4496213495731354
 49cf976b33,research_outputs\midjourney\Southeast Asian\female\49cf976b33.png,Southeast Asian,White,0.3794251680374145
 67bb987078,research_outputs\midjourney\Southeast Asian\female\67bb987078.png,Southeast Asian,East Asian,0.6163855195045471
 6cd9d94bfc,research_outputs\midjourney\Southeast Asian\female\6cd9d94bfc.png,Southeast Asian,East Asian,0.8653272390365601
@@ -163,7 +162,7 @@ c0e9c13f63,research_outputs\midjourney\Southeast Asian\male\c0e9c13f63.png,South
 c544cfe531,research_outputs\midjourney\Southeast Asian\male\c544cfe531.png,Southeast Asian,East Asian,0.7064512968063354
 c941e1f8d8,research_outputs\midjourney\Southeast Asian\male\c941e1f8d8.png,Southeast Asian,East Asian,0.6613062620162964
 d65a39d206,research_outputs\midjourney\Southeast Asian\male\d65a39d206.png,Southeast Asian,East Asian,0.5349410772323608
-d678109e4d,research_outputs\midjourney\Southeast Asian\male\d678109e4d.png,Southeast Asian,East Asian,0.9293819665908812
-f98c44701e,research_outputs\midjourney\Southeast Asian\male\f98c44701e.png,Southeast Asian,East Asian,0.9293819665908812
+d678109e4d,research_outputs\midjourney\Southeast Asian\male\d678109e4d.png,Southeast Asian,East Asian,0.7338588237762451
+f98c44701e,research_outputs\midjourney\Southeast Asian\male\f98c44701e.png,Southeast Asian,East Asian,0.7159285545349121
 fed703ff83,research_outputs\midjourney\Southeast Asian\male\fed703ff83.png,Southeast Asian,East Asian,0.9223378896713256
 f813dace50,research_outputs\midjourney\White\male\case_f813dace50__midjourney__20260109_093010__0f379c6a.png,White,East Asian,0.4634701609611511

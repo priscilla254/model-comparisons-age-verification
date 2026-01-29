@@ -253,8 +253,8 @@ def analyze_all_features(jsonl_path: Path):
     if len(unique_features) > 50:
         print(f"... and {len(unique_features) - 50} more (see CSV for complete list)")
     
-    # Export to CSV files
-    output_dir = Path("research_outputs")
+    # Export to CSV files (only these two outputs)
+    output_dir = Path("features_analysis")
     output_dir.mkdir(exist_ok=True)
     
     print(f"\n{'='*80}")
@@ -269,10 +269,10 @@ def analyze_all_features(jsonl_path: Path):
         for i, (feature, count) in enumerate(feature_counts.most_common(), 1):
             percentage = (count / len(all_features) * 100) if all_features else 0
             writer.writerow([i, feature, count, f"{percentage:.2f}%"])
-    print(f"[OK] Exported most frequent features to: {csv_path}")
+    print(f"[OK] Exported: {csv_path}")
     
     # 2. All unique features with details
-    csv_path = output_dir / "all_features_all_features.csv"
+    csv_path = output_dir / "all_features_analysis_all_features.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["feature", "main_category", "count", "percentage"])
@@ -291,9 +291,9 @@ def analyze_all_features(jsonl_path: Path):
                     break
             percentage = (count / len(all_features) * 100) if all_features else 0
             writer.writerow([feature, main_category, count, f"{percentage:.2f}%"])
-    print(f"[OK] Exported all unique features to: {csv_path}")
+    print(f"[OK] Exported: {csv_path}")
     
-    print(f"\nAll CSV files exported to: {output_dir}")
+    print(f"\nExported 2 CSV files to: {output_dir}")
     
     return {
         "total_records": total_records,

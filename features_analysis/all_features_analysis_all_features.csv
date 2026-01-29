@@ -1,31 +1,31 @@
 feature,main_category,count,percentage
 afro,hair,12,0.14%
-almond-shaped eyes,facial_details,25,0.29%
+almond-shaped eyes,facial_details,26,0.30%
 arched eyebrows,facial_details,59,0.68%
 athletic build,physical_build,239,2.76%
-average build,physical_build,258,2.98%
+average build,physical_build,258,2.97%
 black rectangular eyeglasses,accessories,131,1.51%
 blazer,clothing,6,0.07%
-blouse,clothing,21,0.24%
+blouse,clothing,23,0.27%
 bob cut,hair,9,0.10%
 bomber jacket,clothing,43,0.50%
 box braids,hair,15,0.17%
-braided hair,hair,8,0.09%
-broad jawline,facial_details,60,0.69%
+braided hair,hair,9,0.10%
+broad jawline,facial_details,61,0.70%
 business shirt,clothing,6,0.07%
 button-up shirt,clothing,3,0.03%
-buzz cut,hair,68,0.79%
+buzz cut,hair,68,0.78%
 captured by convenience store checkout camera,environment,193,2.23%
 captured by front door camera for delivery verification,environment,36,0.42%
-captured by indoor home wall security camera,environment,209,2.42%
-captured by nightclub entrance surveillance camera,environment,159,1.84%
-captured by online delivery pickup point surveilance camera,environment,217,2.51%
-captured by supermarket self-checkout camera,environment,170,1.97%
-captured by wall-mounted entrance verification camera (not a doorbell camera),environment,116,1.34%
+captured by indoor home wall security camera,environment,211,2.43%
+captured by nightclub entrance surveillance camera,environment,159,1.83%
+captured by online delivery pickup point surveilance camera,environment,217,2.50%
+captured by supermarket self-checkout camera,environment,170,1.96%
+captured by wall-mounted entrance verification camera (not a doorbell camera),environment,117,1.35%
 cardigan,clothing,34,0.39%
 casual shirt,clothing,6,0.07%
 casual top,clothing,6,0.07%
-casual traditional,clothing,4,0.05%
+casual traditional,clothing,3,0.03%
 centre-parted long hair,hair,6,0.07%
 classic side-part,hair,8,0.09%
 clean-shaven,hair,18,0.21%
@@ -40,40 +40,40 @@ crewneck sweater,clothing,7,0.08%
 crewneck top,clothing,15,0.17%
 curly bob,hair,8,0.09%
 deep-set eyes,facial_details,24,0.28%
-delicate necklace,accessories,26,0.30%
+delicate necklace,accessories,27,0.31%
 denim jacket,clothing,54,0.62%
 downturned eyes,facial_details,36,0.42%
-downturned nose,facial_details,36,0.42%
-everyday shirt,clothing,13,0.15%
+downturned nose,facial_details,37,0.43%
+everyday shirt,clothing,12,0.14%
 everyday wear,clothing,3,0.03%
 fine lines,facial_details,22,0.25%
-fleece,clothing,39,0.45%
-formal traditional,clothing,8,0.09%
+fleece,clothing,38,0.44%
+formal traditional,clothing,9,0.10%
 freckles,facial_details,19,0.22%
 french plait hairstyle,hair,8,0.09%
 fringe haircut,hair,21,0.24%
 full beard,hair,21,0.24%
-full cheeks,facial_details,51,0.59%
+full cheeks,facial_details,50,0.58%
 full lips,facial_details,85,0.98%
 goatee,hair,12,0.14%
 hair clip on one side,accessories,35,0.40%
 hair with light bangs,hair,21,0.24%
-headband,accessories,33,0.38%
-headphones around neck,accessories,111,1.28%
+headband,accessories,32,0.37%
+headphones around neck,accessories,112,1.29%
 healed acne marks,facial_details,33,0.38%
-heart-shaped face,facial_details,68,0.79%
+heart-shaped face,facial_details,68,0.78%
 heavier-set build,physical_build,136,1.57%
 high cheekbones,facial_details,66,0.76%
-high ponytail,hair,44,0.51%
+high ponytail,hair,45,0.52%
 hooded eyes,facial_details,36,0.42%
-hoodie,clothing,42,0.49%
+hoodie,clothing,42,0.48%
 hooked nose,facial_details,48,0.55%
 kurta,clothing,6,0.07%
-lanyard with ID card,accessories,41,0.47%
+lanyard with ID card,accessories,42,0.48%
 layered bob,hair,4,0.05%
-layered medium-length cut,hair,32,0.37%
-leather jacket,clothing,78,0.90%
-light hyperpigmentation,facial_details,37,0.43%
+layered medium-length cut,hair,33,0.38%
+leather jacket,clothing,79,0.91%
+light hyperpigmentation,facial_details,38,0.44%
 light stubble,hair,24,0.28%
 lightweight puffer jacket,clothing,57,0.66%
 long curly hair,hair,12,0.14%
@@ -81,8 +81,8 @@ long hair,hair,33,0.38%
 long hair tied back,hair,12,0.14%
 long locs,hair,30,0.35%
 long straight hair tied back,hair,9,0.10%
-long wavy hair tied back,hair,16,0.18%
-long-sleeve t-shirt,clothing,42,0.49%
+long wavy hair tied back,hair,15,0.17%
+long-sleeve t-shirt,clothing,42,0.48%
 low ponytail,hair,28,0.32%
 medium afro,hair,9,0.10%
 medium length curly hair,hair,16,0.18%
@@ -92,31 +92,31 @@ medium stubble,hair,27,0.31%
 medium wavy black hair,hair,12,0.14%
 medium-length wavy hair,hair,12,0.14%
 mild acne,facial_details,12,0.14%
-mixed fluorescent and daylight,lighting,316,3.65%
+mixed fluorescent and daylight,lighting,317,3.65%
 modern traditional mix,clothing,6,0.07%
 modern waistcoat,clothing,3,0.03%
-monolid eyes,facial_details,42,0.49%
+monolid eyes,facial_details,41,0.47%
 moustache,hair,24,0.28%
-narrow jawline,facial_details,38,0.44%
-narrow nose,facial_details,48,0.55%
+narrow jawline,facial_details,37,0.43%
+narrow nose,facial_details,50,0.58%
 neat low bun,hair,9,0.10%
 neat side-part,hair,45,0.52%
 neatly groomed waves,hair,6,0.07%
-neon lighting,lighting,281,3.25%
+neon lighting,lighting,282,3.25%
 no accessories,accessories,78,0.90%
 no eyeglasses,accessories,67,0.77%
-oval face,facial_details,55,0.64%
-overhead fluorescent lighting,lighting,260,3.01%
+oval face,facial_details,55,0.63%
+overhead fluorescent lighting,lighting,261,3.01%
 pixie cut,hair,15,0.17%
-plain t-shirt,clothing,42,0.49%
-plus-size build,physical_build,149,1.72%
+plain t-shirt,clothing,43,0.50%
+plus-size build,physical_build,151,1.74%
 polo shirt,clothing,53,0.61%
-prominent chin,facial_details,55,0.64%
+prominent chin,facial_details,56,0.65%
 pullover hoodie,clothing,6,0.07%
-relaxed shirt,clothing,8,0.09%
+relaxed shirt,clothing,9,0.10%
 round eyes,facial_details,28,0.32%
 round face,facial_details,37,0.43%
-scarf around neck,accessories,101,1.17%
+scarf around neck,accessories,102,1.18%
 sherwani,clothing,3,0.03%
 shirt,clothing,53,0.61%
 short afro,hair,21,0.24%
@@ -136,38 +136,38 @@ simple eyeglasses,accessories,78,0.90%
 simple jacket,clothing,6,0.07%
 simple pendant necklace,accessories,38,0.44%
 simple top,clothing,3,0.03%
-slicked-back wavy hair,hair,8,0.09%
-slightly uneven eyebrows,facial_details,75,0.87%
-slim build,physical_build,241,2.79%
+slicked-back wavy hair,hair,9,0.10%
+slightly uneven eyebrows,facial_details,74,0.85%
+slim build,physical_build,241,2.78%
 slim cheeks,facial_details,56,0.65%
 small cross pendant necklace,accessories,41,0.47%
 small hoop earring single,accessories,27,0.31%
 small hoop earrings,accessories,33,0.38%
-small stud earrings,accessories,70,0.81%
+small stud earrings,accessories,71,0.82%
 smooth skin with even tone,facial_details,15,0.17%
-soft cheekbones,facial_details,55,0.64%
-soft jawline,facial_details,55,0.64%
+soft cheekbones,facial_details,56,0.65%
+soft jawline,facial_details,55,0.63%
 square face,facial_details,44,0.51%
-stocky build,physical_build,77,0.89%
+stocky build,physical_build,78,0.90%
 straight eyebrows,facial_details,73,0.84%
 straight nose,facial_details,39,0.45%
-strong jawline,facial_details,58,0.67%
+strong jawline,facial_details,59,0.68%
 subtle facial asymmetry,facial_details,84,0.97%
-subtle nose stud,accessories,90,1.04%
+subtle nose stud,accessories,89,1.03%
 subtle under-eye darkness,facial_details,15,0.17%
-suit,clothing,42,0.49%
+suit,clothing,42,0.48%
 symmetrical face,facial_details,56,0.65%
-tank top,clothing,49,0.57%
+tank top,clothing,49,0.56%
 tapered fade with tight curls,hair,12,0.14%
 thick eyebrows,facial_details,46,0.53%
 thick medium-length hair brushed back,hair,12,0.14%
 thin chain necklace,accessories,31,0.36%
-thin eyebrows,facial_details,81,0.94%
+thin eyebrows,facial_details,81,0.93%
 thin lips,facial_details,72,0.83%
 thin metal eyeglasses,accessories,69,0.80%
 thobe,clothing,60,0.69%
 traditional waistcoat,clothing,96,1.11%
-triangular face,facial_details,48,0.55%
+triangular face,facial_details,50,0.58%
 turtleneck sweater,clothing,28,0.32%
 twist-out style,hair,9,0.10%
 undercut with short top,hair,12,0.14%
@@ -176,8 +176,8 @@ v-neck sweater,clothing,39,0.45%
 visible pores,facial_details,36,0.42%
 vitiligo,facial_details,12,0.14%
 waistcoat over shirt,clothing,6,0.07%
-warm indoor LED lighting,lighting,243,2.81%
-wide nose,facial_details,73,0.84%
+warm indoor LED lighting,lighting,243,2.80%
+wide nose,facial_details,72,0.83%
 wide-set eyes,facial_details,40,0.46%
 windbreaker,clothing,45,0.52%
 zip-up hoodie,clothing,6,0.07%

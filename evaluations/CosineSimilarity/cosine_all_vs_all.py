@@ -11,6 +11,25 @@ from tqdm import tqdm
 from insightface.app import FaceAnalysis
 
 
+def extract_case_id_from_path(p: Path) -> str | None:
+    """Extract case_id from image filename. Returns None if not found."""
+    filename = p.stem
+    if filename.startswith("case_"):
+        parts = filename.split("__")
+        if parts and parts[0].startswith("case_"):
+            return parts[0][5:]  # Remove "case_" prefix
+    if len(filename) == 10 and all(c in "0123456789abcdef" for c in filename.lower()):
+        return filename
+    return None
+
+
+def load_metadata_case_ids(metadata_csv: Path) -> set:
+    """Load case_ids from metadata CSV. Returns set of case_id strings."""
+    import pandas as pd
+    df = pd.read_csv(metadata_csv)
+    return set(str(x).strip() for x in df["case_id"].dropna() if str(x).strip())
+
+
 def pick_best_face(faces):
     # choose largest face by bbox area
     return max(
@@ -106,6 +125,8 @@ def main():
                     help="If set, saves all_pairs.csv with ~N*(N-1)/2 rows (61k for N=350)")
     ap.add_argument("--top_k_pairs", type=int, default=200,
                     help="Also saves top_k most similar pairs for quick inspection")
+    ap.add_argument("--metadata_csv", type=str, default=None,
+                    help="Optional: path to metadata CSV with case_id column. When provided, only process images whose case_id is in metadata (1 per case_id, 350 images).")
     args = ap.parse_args()
 
     input_dir = Path(args.input_dir)
@@ -118,6 +139,21 @@ def main():
     for ext in exts:
         img_paths.extend(input_dir.rglob(ext))
     img_paths = sorted(img_paths)
+
+    # Filter by metadata when provided (ensures 350 images for midjourney/sdxl-web)
+    if args.metadata_csv:
+        metadata_path = Path(args.metadata_csv)
+        if metadata_path.exists():
+            valid_case_ids = load_metadata_case_ids(metadata_path)
+            seen_case_ids = set()
+            filtered = []
+            for p in img_paths:
+                cid = extract_case_id_from_path(p)
+                if cid in valid_case_ids and cid not in seen_case_ids:
+                    seen_case_ids.add(cid)
+                    filtered.append(p)
+            img_paths = filtered
+            print(f"Filtered to {len(img_paths)} images (1 per case_id from metadata)")
 
     if not img_paths:
         raise SystemExit(f"No images found under: {input_dir}")

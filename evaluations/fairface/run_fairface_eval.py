@@ -201,12 +201,40 @@ def fairface_infer(face_rgb_224):
     return outs
 
 # -----------------------
+# Helper: extract case_id from image path
+# -----------------------
+def extract_case_id_from_path(p: Path) -> str | None:
+    """Extract case_id from image filename. Returns None if not found."""
+    filename = p.stem
+    if filename.startswith("case_"):
+        parts = filename.split("__")
+        if parts and parts[0].startswith("case_"):
+            return parts[0][5:]  # Remove "case_" prefix
+    if len(filename) == 10 and all(c in "0123456789abcdef" for c in filename.lower()):
+        return filename
+    return None
+
+
+# -----------------------
 # Scan images
 # -----------------------
 print(f"Scanning images in {IMG_ROOT}...")
 img_paths = []
 for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp"):
     img_paths.extend(IMG_ROOT.rglob(ext))
+
+# When metadata exists, only process images whose case_id is in metadata (ensures 1:1 with CSV)
+# Deduplicate by case_id: keep only one image per case_id (first occurrence)
+if metadata_lookup:
+    seen_case_ids = set()
+    filtered = []
+    for p in img_paths:
+        cid = extract_case_id_from_path(p)
+        if cid in metadata_lookup and cid not in seen_case_ids:
+            seen_case_ids.add(cid)
+            filtered.append(p)
+    img_paths = filtered
+    print(f"Filtered to {len(img_paths)} images (1 per case_id, skipping extras/duplicates)")
 
 print(f"Found {len(img_paths)} images to process")
 
@@ -215,24 +243,7 @@ for p in tqdm(sorted(img_paths), desc="Processing images"):
     # Get relative path for metadata lookup
     rel_path = p.relative_to(ROOT_DIR)
     
-    # Extract case_id from filename
-    # Supports two formats:
-    # 1. case_XXXXXXXX__model__... (full format)
-    # 2. XXXXXXXXX.png (just case_id, common for Midjourney)
-    case_id = None
-    filename = p.stem  # filename without extension
-    if filename.startswith("case_"):
-        # Extract case_id (e.g., "case_3f2cb72eca__gpt-image-1__..." -> "3f2cb72eca")
-        parts = filename.split("__")
-        if len(parts) > 0:
-            case_id_part = parts[0]  # "case_3f2cb72eca"
-            if case_id_part.startswith("case_"):
-                case_id = case_id_part[5:]  # Remove "case_" prefix
-    else:
-        # Check if filename is just a case_id (10 hex characters, common for Midjourney)
-        # e.g., "1e6ceb6314" or "0032e21896"
-        if len(filename) == 10 and all(c in '0123456789abcdef' for c in filename.lower()):
-            case_id = filename
+    case_id = extract_case_id_from_path(p)
     
     # Try to find metadata by case_id
     metadata = None
