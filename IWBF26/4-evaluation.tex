@@ -1,0 +1,64 @@
+\begin{itemize}
+\item We evaluate our three generated datasets using two metrics
+  
+\item Cosine similarity to measure whether an identity collapse was happening, meaning that a generative model would always produce the same kind of faces.
+
+\item OFIQ, to assess visual realism and quality of the generated images
+
+\item We also used FairFace to compare the predicted gender, ethnicity and age to those specified in the prompt. 
+\end{itemize}
+
+
+\subsection{Cosine similarity}
+
+\begin{figure}
+  \centering
+  \foreach \mod in {gpt-image-1, midjourney, sdxl-web} {
+    \includegraphics[width=0.9\linewidth]{figures/cosine_similarity-\mod}
+    
+  }
+  \caption{Distribution of cosine similarity scores within the same ethnicity and gender, for each of the three models.}
+  \label{fig:cosine-similarity}
+\end{figure}
+
+We computed the cosine similarity score \cite{NguyenB10} for all images with
+the same model, ethnicity and gender. We used InsightFace~\cite{GuoD25} to
+extract face embeddings as high-dimensional vectors, then computed the
+cosine of the angle between these vectors.
+%
+Namely, given images $A$ and $B$ and an embedding function $f$, the
+\emph{cosine similarity} is defined as the cosine of the angle between
+$f(A)$ and $f(B)$, i.e.,
+\[\mathsf{cos\_sim}(A,B) = \frac{f(A) \cdot f(B)}{|\!|f(A)|\!| |\!|f(B)|\!|}\]
+
+%
+For each model-ethnicity-gender triple we had 1225 pairs. We present the  violin plots for the computed values in Figure~\ref{fig:cosine-similarity}. 
+%
+This plots show that GPT-Image-1 tended to produce slightly more uniform sets
+of images for each ethnicity-gender than Midjourney or Stable
+Diffusion. Overall, the results indicate that there was no the same face
+detected with high confidence.
+
+\subsection{OFIQ: Open Source Face Image Quality}
+
+OFIQ is an open source framework designed to assess quality of facial images in
+regards to biometric applications~\cite{Merkle+22}.  It provides a
+\emph{Unified Quality Score (UQS)} ranging from 0 to 100, where higher scores
+indicate better quality.
+%
+The following factors are taken into account:
+
+\begin{itemize}
+\item Face detection and alignment quality
+\item Image sharpness and resolution
+\item Lighting conditions
+\item Background uniformity
+\item Facial pose and orientation
+\item Overall image quality metrics
+\end{itemize}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "iwbf26"
+%%% fill-column: 79
+%%% End:

@@ -1,59 +1,160 @@
-To generate a diverse dataset of facial images we designed a set of various
-features, each with a corresponding set of possible values.
-%
-This was in part informed by our initial experiments where the generated images
-did not look like photographs of an average person from the street nor like a
-picture taken by a webcamera or a till camera: they looked like high quality
-photo shoots with professional lighting of a fashion model with ideal
-skin/makeup/hair/facial features.
-%
-Partially, this was to make sure that `all'  ethnicities are included. We used the same 7 ethnicities as in FairFace \cite{KarkkainenJ21}.
-
-
-\begin{table*}[ht]
-  \centering
-  \begin{tabular}{rp{14cm}}
-    \toprule
-    \multicolumn{1}{c}{\textbf{Feature}} & \multicolumn{1}{c}{\textbf{Possible values}} \\
-    %
-    \midrule
-    ethnicity & Black or African descent, White or European descent, East Asian descent, Southeast Asian descent, South Asian (Indian subcontinent) descent, Middle Eastern or North African descent, Latino or Hispanic descent
-    \\
-    age & 22, 23, 24, 25, 26, 27\\
-    gender & female, male\\
-    physical build & female: slim, average, athletic, plus-size, male: slim, average, athletic, stocky, heavier-set\\
-    accessories & no eyeglasses, simple eyeglasses, thin metal eyeglasses, black rectangular eyeglasses, no accessories, small stud earrings, small hoop earrings, simple pendant necklace, delicate necklace, subtle nose stud, hair clip on one side, headband, scarf around neck, headphones around neck\\
-    %
-    \midrule
-    \multicolumn{2}{c}{\textbf{Facial Features}}\\
-    \midrule
-    eyebrows & thick, thin, arched, straight\\
-    eye shape & monolid, hooded, deep-set, wide-set, close-set, almond-shaped, round, downturned
-    \\
-    cheeks & high cheekbones, soft cheekbones, full, slim\\
-    nose & narrow, wide, straight, hooked, upturned, downturned\\
-    lips & full, medium, thin\\
-    facial hair & clean-shaven, light stubble, medium stubble, moustache, goatee, short beard, full beard\\
-    jawline & strong, soft, narrow, broad, prominent chin\\
-    face shape & round, oval, square, heart-shaped, triangular\\
-    facial asymmetry & symmetrical face, subtle facial asymmetry, slightly uneven eyebrows\\
-    skin texture & smooth skin with even tone, visible pores, mild acne, healed acne marks, light hyperpigmentation, freckles, subtle under-eye darkness, fine lines, vitiligo\\
-    %
-    \midrule
-    \multicolumn{2}{c}{\textbf{Environment}}\\
-    \midrule
-    captured by & supermarket self-checkout camera, convenience store checkout camera, nightclub entrance surveillance camera, indoor home wall security camera, wall-mounted entrance verification camera (not a doorbell camera), online delivery pickup point surveilance camera\\
-    lighting & mixed fluorescent and daylight, overhead fluorescent lighting, neon lighting, warm indoor LED lighting\\
-    \bottomrule
-  \end{tabular}
-  
+\begin{table*}[htbp!]
+  \begin{center}
+    \begin{tabular}{rp{14cm}}
+      \toprule
+      \multicolumn{1}{c}{\textbf{Feature}} & \multicolumn{1}{c}{\textbf{Possible values}} \\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Protected Characteristics}}\\
+      \midrule
+      ethnicity & Black or African descent, White or European descent, East Asian descent, Southeast Asian descent, South Asian (Indian subcontinent) descent, Middle Eastern or North African descent, Latino or Hispanic descent
+      \\
+      age & 22, 23, 24, 25, 26, 27\\
+      gender & female, male\\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Environment}}\\
+      \midrule
+      captured by & supermarket self-checkout camera, convenience store checkout camera, nightclub entrance surveillance camera, indoor home wall security camera, wall-mounted entrance verification camera (not a doorbell camera), online delivery pickup point surveilance camera\\
+      lighting & mixed fluorescent and daylight, overhead fluorescent lighting, neon lighting, warm indoor LED lighting\\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Individual Features}}\\
+      \midrule
+      eyebrows & thick, thin, arched, straight\\
+      eye shape & monolid, hooded, deep-set, wide-set, close-set, almond-shaped, round, downturned
+      \\
+      cheeks & high cheekbones, soft cheekbones, full, slim\\
+      nose & narrow, wide, straight, hooked, upturned, downturned\\
+      lips & full, medium, thin\\
+      facial hair & clean-shaven, light stubble, medium stubble, moustache, goatee, short beard, full beard\\
+      jawline & strong, soft, narrow, broad, prominent chin\\
+      face shape & round, oval, square, heart-shaped, triangular\\
+      facial asymmetry & symmetrical face, subtle facial asymmetry, slightly uneven eyebrows\\
+      skin texture & smooth skin with even tone, visible pores, mild acne, healed acne marks, light hyperpigmentation, freckles, subtle under-eye darkness, fine lines, vitiligo\\
+      physical build & slim, average, athletic, plus-size, stocky, heavier-set\\
+      accessories & no eyeglasses, simple eyeglasses, thin metal eyeglasses, black rectangular eyeglasses, no accessories, small stud earrings, small hoop earrings, simple pendant necklace, delicate necklace, subtle nose stud, hair clip on one side, headband, scarf around neck, headphones around neck\\
+      clothing & various values with ethnicity specific customisations \\
+      hairstyles & various values with ethnicity specific customisations\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
   \caption{A summary of features used in the prompts}
+  \label{tab:summary-features-values}
 \end{table*}
 
+% \begin{itemize}
+% \item We devised a neuro-symbolic approach to generate a diverse set of facial images
+  
+% \item Relying on text-to-image generative models allowed us to design a set of symbolic features the values for which could be easily customised.
+  
+% \item Our features can be broadly divided into three categories:
+%   \begin{enumerate}
+%   \item protected characteristics such as ethnicity, age and gender
+%   \item environment, e.g., information such as by what camera the image was captured and with what kind of lighting
+%   \item individual features, describing the shapes of different parts of the face, physical build, accessories, hairstyle and clothing.
+%   \end{enumerate}
+
+% \item The first category is meant to ensure a fair distribution of the photos along the protected characteristics
+
+% \item The second category to ensure variability of the conditions of where the image is taken
+  
+% \item The third category is to ensure a realistic distribution of population, to overcome the bias of the images the generative models are trained on, where the majority of the available photos on the Internet is from fashion photoshoots, advertisement featuring models with perfect skin and idealised facial features.
+% \end{itemize}
+
+% For the purpose of this paper, we chose the  set of values for each of the features reported in Table~\ref{tab:summary-features-values}. Given the flexibility of our approach, these can be easily extended or modified.
+% %
+% We used the same 7 ethnicities as in FairFace~\cite{KarkkainenJ21}.
+% %
+% For age, we chose the range from 22 to 27, which is around the age of 25, the boundary above which a person can be safely regarded as over-age by an automated age estimation system.
+% %
+% For gender, we use female and male. 
+
+
+We propose a neuro-symbolic framework for generating a diverse and controllable set of synthetic facial images. By leveraging state-of-the-art text-to-image generative models, our approach enables the specification of high-level symbolic features through textual prompts, allowing fine-grained control over the characteristics of the generated images. This design facilitates systematic dataset construction and supports the flexible customization of demographic, environmental, and individual attributes.
+
+The symbolic features employed in our framework are organized into three main categories. The first category consists of protected characteristics, including ethnicity, age, and gender. These attributes are explicitly controlled to ensure a balanced and fair distribution of images across demographic groups. The second category captures environmental factors, such as the type of camera used and lighting conditions, which influence image quality and appearance. This category is intended to introduce realistic variability in acquisition settings, reflecting conditions commonly encountered in retail and surveillance environments. The third category describes individual facial and physical characteristics, including facial structure, body build, accessories, hairstyle, and clothing. These features are incorporated to promote realistic population diversity and to mitigate biases present in existing training data.
+
+In particular, many generative models are trained on large-scale internet image collections that are dominated by fashion photography, advertisements, and curated portraits. As a result, generated faces often exhibit idealized appearances, such as flawless skin, symmetrical features, and model-like aesthetics. By explicitly modeling individual-level variation, our framework aims to counteract this tendency and produce more representative and natural-looking facial images.
+
+For the purposes of this study, we selected specific values for each symbolic feature, as summarized in Table I. Owing to the modular nature of our framework, these values can be easily extended or modified for other application scenarios. We adopted the same seven ethnicity categories as defined in the FairFace dataset~\cite{KarkkainenJ21} to facilitate comparability with prior work. For age, we focused on the range between 22 and 27 years, centered around the critical threshold of 25 years, which is commonly used in automated age estimation systems to determine legal eligibility. Gender was modeled using the categories female and male. This controlled selection of feature values enables a focused evaluation of generation quality in borderline age verification scenarios while maintaining demographic diversity.
 
 
 
 
+We chose three state-of-the-art text-to-image models:
+\begin{itemize}
+\item GPT-Image-1
+\item Midjourney
+\item Stable Diffusion
+\end{itemize}
+We also initially experimented with DALL-E 3. However it was quickly discarded
+as it was not producing realistic photographs, but rather cartoon-like images.
+%
+We used the paid for options.
+
+Each model was provided with the same prompt semantically, but the exact syntax
+had to be adapted for each model, owing to the differences in how they process
+textual inputs. For example, Stable Diffusion has a so-called \emph{negative
+  prompt} that one can use to enforce more realistic photographs of every day
+people.
+
+For each of the seven ethnicities and each of the two genders we generated 25 images, resulting in 350 images per model.
+%
+The values for all but facial features were chosen randomly. For facial
+features (the features under Individual Features until physical build), we
+randomly chose two features and values for them. An instance of a prompt we used is:
+
+\begin{figure*}
+  \begin{center}
+    \begin{tikzpicture}
+
+      \node[anchor=north east, scale=0.8] {%
+        \begin{tabular}{r@{~}l}
+          ethnicity:& Black or African descent\\
+          age:& 26\\
+          gender:& female\\
+          captured by:& nightclub entrance\\
+          &surveillance camera\\
+          lighting:& neon lighting\\
+        \end{tabular}
+        \begin{tabular}{r@{~}l}
+          facial details:& deep-set eyes\\
+                         & thin eyebrows\\
+          physical build:& slim build\\
+          accessories:& thin metal eyeglasses\\
+          clothing:& fleece\\
+          hair:& box braids
+        \end{tabular}};
+
+      \foreach \mod/\x in {%
+        gpt-image-1/0, midjourney/2, sdxl/4%
+        }{
+          \node[anchor=north west, label=above:{\small \mod}] at (\x,0) {\includegraphics[width=2cm]{figures/black-female-adebe00c9a-\mod}};
+        }
+    \end{tikzpicture}
+  \end{center}
+  \caption{An instance of a configuration for a prompt}
+  \label{fig:prompt-black-female}
+\end{figure*}
+
+In Figures~\ref{fig:east-asian-female} and \ref{fig:latino-male} we show
+the generated images across all models for East Asian females and Latino or
+Hispanic descent males.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.99\linewidth]{figures/east-asian-female}
+  \caption{Generated images across all models in the East Asian female category}
+  \label{fig:east-asian-female}
+\end{figure*}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.99\linewidth]{figures/latino-male}
+  \caption{Generated images across all models in the Latino or Hispanic descent male category}
+  \label{fig:latino-male}
+\end{figure*}
 
 
 %%% Local Variables:
