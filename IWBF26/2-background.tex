@@ -1,3 +1,49 @@
+\begin{table*}[htbp!]
+  \begin{center}
+    \begin{tabular}{rp{14cm}}
+      \toprule
+      \multicolumn{1}{c}{\textbf{Feature}} & \multicolumn{1}{c}{\textbf{Possible values}} \\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Protected Characteristics}}\\
+      \midrule
+      ethnicity & Black or African descent, White or European descent, East Asian descent, Southeast Asian descent, South Asian (Indian subcontinent) descent, Middle Eastern or North African descent, Latino or Hispanic descent
+      \\
+      age & 22, 23, 24, 25, 26, 27\\
+      gender & female, male\\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Environment}}\\
+      \midrule
+      captured by & supermarket self-checkout camera, convenience store checkout camera, nightclub entrance surveillance camera, indoor home wall security camera, wall-mounted entrance verification camera (not a doorbell camera), online delivery pickup point surveilance camera\\
+      lighting & mixed fluorescent and daylight, overhead fluorescent lighting, neon lighting, warm indoor LED lighting\\
+      % 
+      \midrule
+      \multicolumn{2}{c}{\textbf{Individual Features}}\\
+      \midrule
+      eyebrows & thick, thin, arched, straight\\
+      eye shape & monolid, hooded, deep-set, wide-set, close-set, almond-shaped, round, downturned
+      \\
+      cheeks & high cheekbones, soft cheekbones, full, slim\\
+      nose & narrow, wide, straight, hooked, upturned, downturned\\
+      lips & full, medium, thin\\
+      facial hair & clean-shaven, light stubble, medium stubble, moustache, goatee, short beard, full beard\\
+      jawline & strong, soft, narrow, broad, prominent chin\\
+      face shape & round, oval, square, heart-shaped, triangular\\
+      facial asymmetry & symmetrical face, subtle facial asymmetry, slightly uneven eyebrows\\
+      skin texture & smooth skin with even tone, visible pores, mild acne, healed acne marks, light hyperpigmentation, freckles, subtle under-eye darkness, fine lines, vitiligo\\
+      physical build & slim, average, athletic, plus-size, stocky, heavier-set\\
+      accessories & no eyeglasses, simple eyeglasses, thin metal eyeglasses, black rectangular eyeglasses, no accessories, small stud earrings, small hoop earrings, simple pendant necklace, delicate necklace, subtle nose stud, hair clip on one side, headband, scarf around neck, headphones around neck\\
+      clothing & various values with ethnicity specific customisations \\
+      hairstyles & various values with ethnicity specific customisations\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \caption{A summary of features used in the prompts}
+  \label{tab:summary-features-values}
+\end{table*}
+
+
 DCFace \cite{KimLJL23} introduces a diffusion-based framework for generating large-scale synthetic face datasets with explicit control over subject identity and visual appearance. By conditioning the model on both identity representations and real image styles, the method enables the synthesis of multiple realistic images per synthetic subject under diverse poses, lighting conditions, and expressions. A two-stage generation pipeline and identity-consistency constraints are employed to preserve inter-subject diversity and intra-subject coherence.
 
 

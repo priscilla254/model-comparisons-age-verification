@@ -1,25 +1,50 @@
-\begin{itemize}
-\item We evaluate our three generated datasets using two metrics
+\begin{figure*}
+  \centering
+  % \foreach \mod in {gpt-image-1, midjourney, sdxl-web} {
+  \includegraphics[width=0.8\linewidth]{figures/cosine_similarity_all}
+  % }
   
-\item Cosine similarity to measure whether an identity collapse was happening, meaning that a generative model would always produce the same kind of faces.
+  \vspace{-2mm}
+  \caption{Distribution of cosine similarity scores by ethnicity, for all models.}
+  \label{fig:cosine-similarity}
+\end{figure*}
 
-\item OFIQ, to assess visual realism and quality of the generated images
 
-\item We also used FairFace to compare the predicted gender, ethnicity and age to those specified in the prompt. 
-\end{itemize}
+% \begin{itemize}
+% \item We evaluate our three generated datasets using two metrics
+  
+% \item Cosine similarity to measure whether an identity collapse was happening, meaning that a generative model would always produce the same kind of faces.
 
+% \item OFIQ, to assess visual realism and quality of the generated images
+
+% \item We also used FairFace to compare the predicted gender, ethnicity and age to those specified in the prompt. 
+% \end{itemize}
+
+To assess the quality and suitability of the generated facial datasets, we
+evaluate the three datasets using two complementary quantitative
+metrics. First, we employ cosine similarity between facial feature embeddings
+to examine the degree of identity diversity within each dataset. This metric
+allows us to detect potential identity collapse, a phenomenon in which a
+generative model produces highly similar or repetitive facial appearances
+across different samples. High average similarity scores across unrelated
+images may indicate limited diversity and insufficient inter-subject
+variation. Second, we use the Open Source Face Image Quality (OFIQ) metric to
+assess the visual realism and overall quality of the generated images. OFIQ
+provides an objective measure of image fidelity by evaluating factors such as
+sharpness, illumination, pose, and occlusion, which are critical for downstream
+facial analysis tasks.
+
+In addition to these metrics, we use the FairFace classifier to evaluate the
+consistency between the demographic attributes specified in the textual prompts
+and those predicted from the generated images. Specifically, we compare the
+predicted gender, ethnicity, and age categories with the corresponding prompt
+conditions to quantify how accurately each model follows the intended
+demographic constraints. This analysis provides further insight into the
+controllability and reliability of text-to-image models for generating
+demographically balanced and application-relevant facial datasets.
 
 \subsection{Cosine similarity}
 
-\begin{figure}
-  \centering
-  \foreach \mod in {gpt-image-1, midjourney, sdxl-web} {
-    \includegraphics[width=0.9\linewidth]{figures/cosine_similarity-\mod}
-    
-  }
-  \caption{Distribution of cosine similarity scores within the same ethnicity and gender, for each of the three models.}
-  \label{fig:cosine-similarity}
-\end{figure}
 
 We computed the cosine similarity score \cite{NguyenB10} for all images with
 the same model, ethnicity and gender. We used InsightFace~\cite{GuoD25} to
@@ -32,12 +57,74 @@ $f(A)$ and $f(B)$, i.e.,
 \[\mathsf{cos\_sim}(A,B) = \frac{f(A) \cdot f(B)}{|\!|f(A)|\!| |\!|f(B)|\!|}\]
 
 %
-For each model-ethnicity-gender triple we had 1225 pairs. We present the  violin plots for the computed values in Figure~\ref{fig:cosine-similarity}. 
+For each model-ethnicity-gender combination, we evaluated 1,225 image
+pairs. The distributions of similarity scores are presented as violin plots in
+Figure~\ref{fig:cosine-similarity}.
 %
-This plots show that GPT-Image-1 tended to produce slightly more uniform sets
-of images for each ethnicity-gender than Midjourney or Stable
-Diffusion. Overall, the results indicate that there was no the same face
-detected with high confidence.
+Across all models, 75\% of the values remained below 0.4, indicating a
+generally low level of similarity between generated faces.  
+%
+Although for few instances the maximum observed cosine similarity values
+approached 0.6, these scores remain below typical identity verification
+thresholds, indicating moderate visual resemblance rather than identity
+duplication.
+%
+GPT-Image-1 produced slightly higher similarity scores than Midjourney or
+Stable Diffusion, suggesting marginally reduced diversity.
+%
+The overall results indicate that no systematic identity collapse occurred and
+that the models did not repeatedly generate the same facial appearance,
+preserving inter-subject diversity of the generated datasets.
+
+\subsection{FairFace}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/prediction_errors_overall}
+  
+  \vspace{-2mm}
+  \caption{FairFace Prediction Error Rates.}
+  \label{fig:overall-error}
+\end{figure}
+
+We used FairFace to detect the ethnicity, gender and age for each generated
+image, the \emph{predicted} values, and compared them to the values used when
+generating them, the \emph{assigned} values. In Figure~\ref{fig:overall-error}
+we report the overall error rates for each of the features and compare them
+across the models.
+%
+The error rates are consistent across all three models. Up to 50\% of assigned
+ethnicities have been predicted differently by FairFace. For gender, Stable
+Diffusion had the worst performance. For age, the error rate was up to 40\%
+across all models.
+
+\begin{figure}
+  \centering
+  \small
+  Female\\
+  \includegraphics[width=0.9\linewidth]{figures/prediction_errors_ethnicity_Female}
+  
+  Male\\
+  \includegraphics[width=0.9\linewidth]{figures/prediction_errors_ethnicity_Male}
+    
+  \vspace{-2mm}
+  \caption{Ethnicity Detection Error Rate by assigned ethnicity for assigned female and male.}
+  \label{fig:ethnicity-error}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \small
+  Female\\
+  \includegraphics[width=0.9\linewidth]{figures/prediction_errors_gender_Female}
+
+  Male\\
+  \includegraphics[width=0.9\linewidth]{figures/prediction_errors_gender_Male}
+
+  \vspace{-2mm}
+  \caption{Gender Detection Error Rate for assigned ethnicity for assigned female and male.}
+  \label{fig:gender-error}
+\end{figure}
 
 \subsection{OFIQ: Open Source Face Image Quality}
 
