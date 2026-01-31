@@ -84,6 +84,27 @@ In particular, many generative models are trained on large-scale internet image 
 For the purposes of this study, we selected specific values for each symbolic feature, as summarized in Table I. Owing to the modular nature of our framework, these values can be easily extended or modified for other application scenarios. We adopted the same seven ethnicity categories as defined in the FairFace dataset~\cite{KarkkainenJ21} to facilitate comparability with prior work. For age, we focused on the range between 22 and 27 years, centered around the critical threshold of 25 years, which is commonly used in automated age estimation systems to determine legal eligibility. Gender was modeled using the categories female and male. This controlled selection of feature values enables a focused evaluation of generation quality in borderline age verification scenarios while maintaining demographic diversity.
 
 
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/cosine_similarity_all}
+  
+  \vspace{-2mm}
+  \caption{Distribution of cosine similarity scores by ethnicity.}
+  \label{fig:cosine-similarity}
+\end{figure*}
+
+\begin{figure*}
+  \centering
+  % \foreach \mod in {gpt-image-1, midjourney, sdxl-web} {
+  \includegraphics[width=0.9\linewidth]{figures/ofiq_uqs_by_ethnicity}
+  % }
+  
+  \vspace{-2mm}
+  \caption{Distribution of Unified Quality Score (UQS) by ethnicity.}
+  \label{fig:unified-quality-score}
+\end{figure*}
+
+
 
 
 We chose three state-of-the-art text-to-image models:
