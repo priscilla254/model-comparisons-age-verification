@@ -35,15 +35,15 @@
 
 \begin{figure*}
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/east-asian-female}
-  \caption{Generated images across all models in the East Asian female category}
+  \includegraphics[width=1\linewidth]{figures/east-asian-female}
+  \caption{Generated images across all models in the East Asian female category.}
   \label{fig:east-asian-female}
 \end{figure*}
 
 \begin{figure*}
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/latino-male}
-  \caption{Generated images across all models in the Latino or Hispanic descent male category}
+  \includegraphics[width=1\linewidth]{figures/latino-male}
+  \caption{Generated images across all models in the Latino or Hispanic descent male category.}
   \label{fig:latino-male}
 \end{figure*}
 
@@ -81,7 +81,18 @@ The symbolic features employed in our framework are organized into three main ca
 
 In particular, many generative models are trained on large-scale internet image collections that are dominated by fashion photography, advertisements, and curated portraits. As a result, generated faces often exhibit idealized appearances, such as flawless skin, symmetrical features, and model-like aesthetics. By explicitly modeling individual-level variation, our framework aims to counteract this tendency and produce more representative and natural-looking facial images.
 
-For the purposes of this study, we selected specific values for each symbolic feature, as summarized in Table I. Owing to the modular nature of our framework, these values can be easily extended or modified for other application scenarios. We adopted the same seven ethnicity categories as defined in the FairFace dataset~\cite{KarkkainenJ21} to facilitate comparability with prior work. For age, we focused on the range between 22 and 27 years, centered around the critical threshold of 25 years, which is commonly used in automated age estimation systems to determine legal eligibility. Gender was modeled using the categories female and male. This controlled selection of feature values enables a focused evaluation of generation quality in borderline age verification scenarios while maintaining demographic diversity.
+For the purposes of this study, we selected specific values for each symbolic
+feature, as summarized in Table~\ref{tab:summary-features-values}. Owing to the
+modular nature of our framework, these values can be easily extended or
+modified for other application scenarios. We adopted the same seven ethnicity
+categories as defined in the FairFace dataset~\cite{KarkkainenJ21}. For age, we
+focused on the range between 22 and 27 years, centered around the critical
+threshold of 25 years, which is commonly used in automated age estimation
+systems to determine legal eligibility. Gender was modeled using the categories
+female and male.
+% This controlled selection of feature values enables a focused evaluation of
+% generation quality in borderline age verification scenarios while maintaining
+% demographic diversity.
 
 
 \begin{figure*}
@@ -126,14 +137,15 @@ people.
 
 For each of the seven ethnicities and each of the two genders we generated 25 images, resulting in 350 images per model.
 %
-The values for all but facial features were chosen randomly. For facial
-features (the features under Individual Features until physical build), we
-randomly chose two features and values for them. An instance of a prompt we used is:
-
-
-In Figures~\ref{fig:east-asian-female} and \ref{fig:latino-male} we show
-the generated images across all models for East Asian females and Latino or
-Hispanic descent males.
+The values for all other but facial features were chosen randomly. For facial
+features (the features under Individual Features until physical build in
+Table~\ref{tab:summary-features-values}), we randomly chose two features and
+values for them. An instance of a prompt configuration and the resulting three
+images are shown in Figure~\ref{fig:prompt-black-female}.
+%
+Figures~\ref{fig:east-asian-female} and \ref{fig:latino-male} showcase
+the generated images across all models for East Asian female and Latino or
+Hispanic descent male categories.
 
 
 

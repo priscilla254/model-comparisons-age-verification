@@ -23,15 +23,15 @@ assess the visual realism and overall quality of the generated images. OFIQ
 provides an objective measure of image fidelity by evaluating factors such as
 sharpness, illumination, pose, and occlusion, which are critical for downstream
 facial analysis tasks.
-
+%
 In addition to these metrics, we use the FairFace classifier to evaluate the
 consistency between the demographic attributes specified in the textual prompts
 and those predicted from the generated images. Specifically, we compare the
-predicted gender, ethnicity, and age categories with the corresponding prompt
-conditions to quantify how accurately each model follows the intended
-demographic constraints. This analysis provides further insight into the
-controllability and reliability of text-to-image models for generating
-demographically balanced and application-relevant facial datasets.
+predicted gender, ethnicity, and age with the corresponding prompt conditions
+to quantify how accurately each model follows the constraints specified in the
+prompt. This analysis provides further insight into the controllability and
+reliability of text-to-image models for generating demographically balanced and
+application-relevant facial datasets.
 
 \subsection{Cosine similarity}
 
@@ -165,8 +165,8 @@ producing lower quality images.
   \includegraphics[width=0.3\linewidth]{figures/prediction_errors_age_margin_sdxl-web_Male}
     
   \vspace{-2mm}
-  \caption{Age Prediction Margin by assigned ethnicity for assigned
-    female (above) and male (below) genders.}
+  \caption{Age Disagreement Margin by assigned ethnicity for assigned
+    female (above) and male (below) categories.}
   \label{fig:age-margin-error}
 \end{figure*}
 
@@ -233,7 +233,7 @@ biometric applications.
 
   \vspace{-2mm}
   \caption{Gender Prediction Error Rate by assigned ethnicity, for assigned
-    female subjects. For assigned male subjects, there were no errors save for one Midjourney-White image (the error rate of 4\%).}
+    female images. For assigned male images, there were no errors save for one Midjourney-White image (the error rate of 4\%).}
   \label{fig:gender-error}
 \end{figure}
 
@@ -281,16 +281,34 @@ demographically consistent female representations.
 
 Finally, Figure~\ref{fig:age-margin-error} shows the statistics and the
 magnitude of the predicted age bin error. The assigned age bin for all our
-generated images was 20--29. The oldest prediction were in the age bin 40--49
+generated images was 20--29. The oldest predictions were in the age bin 40--49
 (error margin $20$) and the youngest in the age bin 10--19 (error margin
 $-10$).
 
-While these results may be difficult to interpret, given the lack of a ground truth, we are still going to try to analyse them.
-
-
-There are differences across assigned genders, with more errors in the Male
-category. 
+While these results may be difficult to interpret, given the lack of ground
+truth, we can compare whether the text-to-image models and FairFace agree with
+each other.
 %
+There is a clear distinction between female and male categories.
+%
+The overall disagreement rate for assigned female images is 21\% for
+GPT-Image-1, 9\% Midjourney, and 28\% for Stable Diffusion, while for assigned
+male images is above 50\% for GPT-Image-1 and Midjourney, and 47\% for Stable
+Diffusion.
+
+
+% The majority of assigned female images were correctly classified in the 20--29
+% age bin.
+% %
+% Some GPT-Image-1 images were deemed younger (10--19) and very few older
+% (30--39).
+% %
+% Very few of Midjourney-generated images were deemed younger (10--19) or older
+% (30--39).
+% %
+% As for Stable Diffusion, the error rate was highest, with the error margin for
+% some images achieving $20$.
+
 
 
 
