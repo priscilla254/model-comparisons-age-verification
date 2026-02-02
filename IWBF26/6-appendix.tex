@@ -1,0 +1,24 @@
+The complete generated dataset is shown below.
+
+\foreach \mod/\lab in {%
+  gpt/GPT-Image-1,
+  midjourney/\newpage Midjourney,
+  sdxl/\newpage Stable Diffusion%
+}{%  
+  
+  \begin{center}
+    {\Large\lab}
+  \end{center}
+
+  \foreach \gender in {female, male}{%
+    
+    \includegraphics[width=\linewidth]{figures/gallery-\mod-\gender}
+
+    ~\\
+  }
+}
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "iwbf26"
+%%% fill-column: 79
+%%% End:
