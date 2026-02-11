@@ -133,7 +133,7 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1) Collect image paths
+    # 1) Collect image paths (only these extensions; non-image files e.g. .tem are skipped)
     exts = ["*.png", "*.jpg", "*.jpeg", "*.webp"]
     img_paths = []
     for ext in exts:

@@ -1,0 +1,18 @@
+{
+  "n_images_with_embeddings": 102,
+  "n_pairs": 5151,
+  "pairwise_mean": 0.02117111347615719,
+  "pairwise_median": 0.02014656737446785,
+  "pairwise_std": 0.06435108184814453,
+  "pairwise_p95": 0.13066387176513672,
+  "pairwise_p99": 0.1817300170660019,
+  "pct_pairs_gt_0p75": 0.0,
+  "pct_pairs_gt_0p80": 0.0,
+  "pct_pairs_gt_0p85": 0.0,
+  "model": "london_faces",
+  "n_images_total": 102,
+  "n_embeddings_success": 102,
+  "embedding_success_rate": 1.0,
+  "ctx_id": 0,
+  "det_size": 640
+}

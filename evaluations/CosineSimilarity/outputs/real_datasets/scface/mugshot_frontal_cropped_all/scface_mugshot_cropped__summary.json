@@ -1,0 +1,18 @@
+{
+  "n_images_with_embeddings": 128,
+  "n_pairs": 8128,
+  "pairwise_mean": 0.027551641687750816,
+  "pairwise_median": 0.025167429819703102,
+  "pairwise_std": 0.06619304418563843,
+  "pairwise_p95": 0.1398618221282959,
+  "pairwise_p99": 0.18974414467811584,
+  "pct_pairs_gt_0p75": 0.0,
+  "pct_pairs_gt_0p80": 0.0,
+  "pct_pairs_gt_0p85": 0.0,
+  "model": "scface_mugshot_cropped",
+  "n_images_total": 130,
+  "n_embeddings_success": 128,
+  "embedding_success_rate": 0.9846153846153847,
+  "ctx_id": 0,
+  "det_size": 640
+}

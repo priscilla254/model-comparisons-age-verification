@@ -63,6 +63,24 @@ python evaluations/OFIQ/run_ofiq_eval.py --input_dir research_outputs/gpt-image-
 python evaluations/OFIQ/run_ofiq_eval.py --out_csv evaluations/OFIQ/outputs/gpt-image-1/ofiq_results.csv
 ```
 
+### Real datasets (e.g. London Faces)
+
+Real face image datasets live under `research_outputs/real_datasets/`. To run OFIQ on London Faces and write results to the same output structure as other models:
+
+**Bash (from project root):**
+```bash
+python evaluations/OFIQ/run_ofiq_eval.py \
+  --input_dir research_outputs/real_datasets/london_faces \
+  --out_csv evaluations/OFIQ/outputs/london_faces/ofiq_results.csv
+```
+
+**PowerShell:**
+```powershell
+python evaluations/OFIQ/run_ofiq_eval.py --input_dir research_outputs/real_datasets/london_faces --out_csv evaluations/OFIQ/outputs/london_faces/ofiq_results.csv
+```
+
+Run from project root. Results will be written to `evaluations/OFIQ/outputs/london_faces/ofiq_results.csv` (create the folder if needed).
+
 ### Using the batch script (Windows)
 
 ```cmd

@@ -105,6 +105,26 @@ python evaluations/CosineSimilarity/cosine_all_vs_all.py --model_name "gpt-image
 
 **Note**: For 350 images, `--save_all_pairs` creates a CSV with ~61,000 rows (all N×(N-1)/2 pairs).
 
+### Real datasets (e.g. London Faces)
+
+Real face image datasets live under `research_outputs/real_datasets/`. Example for London Faces:
+
+**Bash:**
+```bash
+python evaluations/CosineSimilarity/cosine_all_vs_all.py \
+    --model_name "london_faces" \
+    --input_dir "research_outputs/real_datasets/london_faces" \
+    --out_dir "evaluations/CosineSimilarity/outputs/real_datasets/london_faces" \
+    --save_all_pairs
+```
+
+**PowerShell:**
+```powershell
+python evaluations/CosineSimilarity/cosine_all_vs_all.py --model_name "london_faces" --input_dir "research_outputs/real_datasets/london_faces" --out_dir "evaluations/CosineSimilarity/outputs/real_datasets/london_faces" --save_all_pairs
+```
+
+Outputs (e.g. `london_faces__all_pairs.csv`, `london_faces__nearest_neighbors.csv`) are written to `evaluations/CosineSimilarity/outputs/real_datasets/london_faces/`.
+
 ### Evaluate by Ethnicity (Within-Group Analysis)
 
 The `cosine_by_ethnicity.py` script computes similarity **within each ethnicity group** separately, which is useful for analyzing identity collapse within specific demographic groups.

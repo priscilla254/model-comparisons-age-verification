@@ -55,3 +55,5 @@ Thumbs.db
 
 # Research outputs (large files - excluded to keep repo size manageable)
 research_outputs/
+
+# Real datasets (image files) live under research_outputs/real_datasets/ (covered by research_outputs/ above)
