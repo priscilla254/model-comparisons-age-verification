@@ -43,16 +43,77 @@
   \label{tab:summary-features-values}
 \end{table*}
 
+A number of approaches for generation of synthetic facial datasets have been
+proposed based on Generative Adversarial Networks (GANs), % such as SynFace,
+% IDnet, SFace, and DisCo; methods leveraging
+Diffusion Models, % which have recently gained prominence, such as DCFace,
+% Arc2Face, GANDiffFace, and IDiff-Face; techniques built on
+Autoencoder % Architectures such as Vec2Face;
+and  3D Computer Graphics.
+%, exemplified by DigiFace.
 
-DCFace \cite{KimLJL23} introduces a diffusion-based framework for generating large-scale synthetic face datasets with explicit control over subject identity and visual appearance. By conditioning the model on both identity representations and real image styles, the method enables the synthesis of multiple realistic images per synthetic subject under diverse poses, lighting conditions, and expressions. A two-stage generation pipeline and identity-consistency constraints are employed to preserve inter-subject diversity and intra-subject coherence.
+DCFace~\cite{KimLJL23} introduces a diffusion-based framework for generating
+large-scale synthetic facial datasets with explicit control over subject identity
+and visual appearance. By conditioning the model on both identity
+representations and real image styles, the method enables the synthesis of
+multiple realistic images per synthetic subject under diverse poses, lighting
+conditions, and expressions. A two-stage generation pipeline and
+identity-consistency constraints are employed to preserve inter-subject
+diversity and intra-subject coherence.
 
 
-In contrast to DCFace, which employs dual conditioning using synthetic identities and visual styles extracted from real images, our approach relies exclusively on text-to-image generation. All relevant facial attributes and environmental factors are specified directly through textual prompts, enabling fully prompt-driven control without the need for reference images or external style datasets. While DCFace depends on curated style images and may inherit biases from real data, our method offers greater flexibility, scalability, and privacy preservation. Moreover, prompt-based generation facilitates rapid adaptation to application-specific scenarios, such as retail and CCTV environments for age estimation.
+In contrast to DCFace, which employs dual conditioning using synthetic
+identities and visual styles extracted from real images, our approach relies
+exclusively on text-to-image generation. All relevant facial attributes and
+environmental factors are specified directly through textual prompts, enabling
+fully prompt-driven control without the need for reference images or external
+style datasets. While DCFace depends on curated style images and may inherit
+biases from real data, our method offers greater flexibility, scalability, and
+privacy preservation. Moreover, prompt-based generation facilitates rapid
+adaptation to application-specific scenarios, such as retail and CCTV
+environments for age estimation.
 
+GANDiffFace~\cite{Melzi+23} introduces a controllable synthetic dataset
+generation framework designed to address key limitations of existing face
+synthesis methods, such as limited intra-class variation, lack of realism, and
+uneven demographic representation. The proposed method combines the strengths
+of Generative Adversarial Networks (GANs) and diffusion models: GANs are first
+used to generate highly realistic identity images that meet target demographic
+distributions, and then diffusion models are fine-tuned on these GAN-generated
+images to synthesize multiple samples per identity with diverse poses,
+expressions, accessories, and contexts. The authors generate several synthetic
+datasets by varying GANDiffFace settings and compare their matched and
+non-matched score distributions with those of popular real-world datasets such
+as VGG2 and IJB-C. Results suggest that incorporating diffusion models enhances
+intra-class variability beyond what is achievable with GANs alone, bringing the
+synthetic datasets closer to the variability observed in real data.
 
-SCHIGAND \cite{Kadali+26} proposes a synthetic face generation pipeline that integrates multiple generative techniques—including StyleCLIP, HyperStyle, InterfaceGAN, and diffusion models—to address key challenges in creating realistic and diverse facial datasets. The approach enhances identity preservation while generating realistic intra-class variation and maintaining inter-class distinctiveness, making the synthesized images suitable for biometric testing and evaluation. The authors evaluate the generated datasets using a state-of-the-art face verification model to compare their effectiveness against real facial data. Results demonstrate that SCHIGAND balances image quality and diversity, addressing limitations of prior generative methods and suggesting its potential to supplement or replace real data in privacy-sensitive biometric applications.
+SCHIGAND~\cite{Kadali+26} proposes a synthetic face generation pipeline that
+integrates multiple generative techniques—including StyleCLIP, HyperStyle,
+InterfaceGAN, and diffusion models—to address key challenges in creating
+realistic and diverse facial datasets. The approach enhances identity
+preservation while generating realistic intra-class variation and maintaining
+inter-class distinctiveness, making the synthesized images suitable for
+biometric testing and evaluation. The authors evaluate the generated datasets
+using a state-of-the-art face verification model to compare their effectiveness
+against real facial data. Results demonstrate that SCHIGAND balances image
+quality and diversity, addressing limitations of prior generative methods and
+suggesting its potential to supplement or replace real data in
+privacy-sensitive biometric applications.
 
-In contrast to SCHIGAND, which integrates multiple generative and editing models to manipulate and refine facial images while emphasizing identity preservation, our approach relies exclusively on end-to-end text-to-image generation. SCHIGAND builds synthetic datasets through a multi-stage pipeline that requires pretrained face generators, latent space editing, and verification models, resulting in a complex and resource-intensive workflow. Our method instead encodes all demographic attributes, facial characteristics, and environmental conditions directly in textual prompts, enabling a simpler, more scalable, and more flexible generation process. Furthermore, while SCHIGAND focuses primarily on biometric evaluation and identity consistency, our work is oriented toward simulating realistic retail and CCTV scenarios for age estimation, emphasizing contextual realism and demographic diversity rather than identity preservation alone.
+In contrast to SCHIGAND, which integrates multiple generative and editing
+models to manipulate and refine facial images while emphasizing identity
+preservation, our approach relies exclusively on end-to-end text-to-image
+generation. SCHIGAND builds synthetic datasets through a multi-stage pipeline
+that requires pretrained face generators, latent space editing, and
+verification models, resulting in a complex and resource-intensive
+workflow. Our method instead encodes all demographic attributes, facial
+characteristics, and environmental conditions directly in textual prompts,
+enabling a simpler, more scalable, and more flexible generation
+process. Furthermore, while SCHIGAND focuses primarily on biometric evaluation
+and identity consistency, our work is oriented toward simulating realistic
+retail and CCTV scenarios for age estimation, emphasizing contextual realism
+and demographic diversity rather than identity preservation alone.
 
 %%% Local Variables:
 %%% mode: latex
