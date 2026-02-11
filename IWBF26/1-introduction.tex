@@ -12,42 +12,87 @@
 
 
 Facial image analysis has become an essential component of many modern computer
-vision systems, with applications ranging from identity verification and to
-facial age estimation. In particular, age estimation plays a crucial role in a
-growing number of commercial and regulatory contexts, including access to
-age-restricted goods and services. Retailers and online platforms are
-increasingly required to verify customers’ ages to comply with regulations
-related to the sale of restricted items such as sharp tools, alcohol, drugs,
-and adult content. As a result, reliable and fair automated age estimation
-systems have become a key technological requirement.
+vision systems, with applications ranging from identity verification to facial
+age estimation. In particular, age estimation plays a crucial role in a growing
+number of applications.
+% commercial and regulatory contexts, including access to age-restricted goods
+% and services.
+Retailers and online platforms are increasingly required to verify customers'
+age to comply with regulations related to the sale of restricted items such as
+sharp items, alcohol, drugs, and adult content.
+%
+In the UK, the Online Safety Act~\cite{Schmidt24} came into force in July
+2025, % aims to protect children from seeing illegal and harmful materials,
+whereby online platforms have to implement age checks for access to illegal and
+harmful material.
+%
+As a result, reliable automated age estimation systems have
+become a key technological requirement.
 
-The development of robust facial analysis models depends heavily on the
-availability of large, diverse, and high-quality training datasets. However,
-existing facial image datasets present several significant challenges. First,
-many datasets are difficult to access due to licensing restrictions or high
-acquisition costs. Second, privacy concerns limit the collection, storage, and
-sharing of real facial images, particularly when vulnerable populations such as
-children are involved. Third, and most importantly, many publicly available
-datasets exhibit substantial demographic and contextual biases. These biases
-are often reflected in limited diversity in terms of ethnicity, cultural
-background, age distribution \cite{BuolamwiniG18,Drozdowski+20,Clapes+18}. For
-the modern generative AI models that consume all the information available
-online, there are further biases such as body type, facial accessories, and
-perceived attractiveness.
+Deep learning~\cite{Goodfellow+16} underpins modern facial image analysis
+technology.  The development of accurate models therefore depends heavily on
+the availability of large, diverse, and high-quality training
+datasets. However, existing facial image datasets present several significant
+challenges. First, many datasets are difficult to access due to licensing
+restrictions or high acquisition costs. Second, privacy concerns limit the
+collection, storage, and sharing of real facial images, particularly when
+vulnerable populations such as children are involved. Third, and most
+importantly, many publicly available datasets are subject to substantial
+demographic and contextual biases. These biases often manifest themselves in
+limited diversity of the ethnicity, cultural background and age categories
+\cite{BuolamwiniG18,Drozdowski+20,Clapes+18}.
+%
+% For the modern generative AI models that consume all the information available
+% online, there are further biases such as body type, facial accessories, and
+% perceived attractiveness.
 
 As a consequence, several demographic groups remain underrepresented in current
-training data, including ethnic and cultural minorities, overweight
-individuals, children, and other marginalized populations. Models trained on
-such imbalanced datasets risk exhibiting reduced performance and fairness
-across different user groups \cite{Albiero+20}. This raises concerns regarding
-the reliability, inclusiveness, and ethical deployment of facial age estimation
-systems in real-world settings.
+training data, including ethnic and cultural minorities, individuals with high
+body-mass index, children, and other marginalized populations. Models trained
+on such imbalanced datasets risk having reduced performance across
+underrepresented user groups~\cite{Albiero+20}. This raises concerns regarding
+the reliability of facial age estimation systems when deployed in real-world
+applications.
 
-Recent advances in generative artificial intelligence, particularly in text-to-image diffusion models, offer a promising alternative for addressing data scarcity and bias. These models are capable of generating highly realistic synthetic images based on textual descriptions, potentially enabling the creation of large-scale, customizable, and privacy-preserving datasets. This raises an important research question: can generative AI be effectively used to produce a diverse and realistic set of facial images suitable for training and evaluating age estimation systems?
+Recent advances in generative artificial intelligence (AI), particularly in
+text-to-image diffusion models, offer a promising alternative for addressing
+data scarcity and bias. These models are capable of generating highly realistic
+synthetic images based on textual descriptions, potentially enabling the
+creation of large-scale, customizable, and privacy-preserving datasets. This
+raises an important research question: can generative AI be effectively used to
+produce a diverse and realistic set of facial images suitable for training and
+evaluating age estimation systems?
 
-In this paper, we investigate this question by focusing on a practical deployment scenario in which facial images are assumed to be captured by retail till cameras or closed-circuit television (CCTV) systems. Such environments are characterized by unconstrained lighting conditions, varied camera angles, and moderate image quality, reflecting realistic operational settings for age verification systems.
+In this paper, we investigate this question by focusing on a practical
+deployment scenario in which facial images are assumed to be captured by shop
+checkout, surveillance or home security cameras. Such environments are
+characterised by sub-optimal lighting conditions, varied camera angles, and
+moderate image quality, and are meant to reflect realistic operational settings
+for age verification systems.
+%
+To enable a principled approach for generating controlled and diverse facial
+image datasets, we proposed a symbolic framework that leverages the ability of
+text-to-image models to understand textual prompts. This framework defines 19
+features--including protected characteristics such as ethnicity and gender, the
+environment where the photograph is `taken', and the appearance of the
+individual--as well as a number of possible values for each of the features.
 
-We identify three state-of-the-art text-to-image models and propose a unified framework for generating controlled and diverse facial image datasets. Using this framework, we generate 350 images per model, resulting in three synthetic datasets. We evaluate these datasets using a range of automated quality and similarity metrics, including cosine similarity and OFIQ, to assess visual realism, identity consistency, and suitability for downstream age estimation tasks. Through this comparative analysis, we aim to provide insights into the strengths and limitations of current generative models for facial data synthesis and their potential role in addressing dataset bias and availability challenges.
+We then identified three state-of-the-art text-to-image models:
+GPT-Image-1~\cite{gptimage1}, Midjourney~\cite{midjourney} and Stable
+Diffusion~\cite{stablediffusion}, and, using our framework, generated 350
+images per model, each created with a prompt specifying a value for 11
+features.
+%
+We evaluated the resulting three datasets using a range of automated
+metrics. These include cosine similarity to assess identity consistency and
+Open Source Face Image Quality (OFIQ) to assess visual realism. We also
+compared the ethnicity, gender and age parameters provided in the prompts with
+the ones predicted by the FairFace classifier.
+% and suitability for downstream age estimation tasks.
+Through this comparative analysis, we aim to provide insights into the
+strengths and limitations of current generative models for facial data
+synthesis and their potential role in addressing dataset bias and availability
+challenges.
 
 %%% Local Variables:
 %%% mode: latex
