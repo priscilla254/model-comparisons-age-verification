@@ -44,13 +44,29 @@
 \end{table*}
 
 A number of approaches for generation of synthetic facial datasets have been
-proposed based on Generative Adversarial Networks (GANs), % such as SynFace,
-% IDnet, SFace, and DisCo; methods leveraging
-Diffusion Models, % which have recently gained prominence, such as DCFace,
-% Arc2Face, GANDiffFace, and IDiff-Face; techniques built on
-Autoencoder % Architectures such as Vec2Face;
-and  3D Computer Graphics.
-%, exemplified by DigiFace.
+proposed. They mainly work by designing a custom pipeline of various AI tools
+to produce diverse image datasets in a controlled fashion.
+%
+The major employed techniques are
+\begin{inparaenum}[\it (i)]
+\item Generative Adversarial Networks (GANs), which can generate realistic
+  images starting from random noise. The output can be influenced by
+  manipulating representations in the latent space, and in some architectures,
+  such as StyleGAN, by injecting style vectors.
+
+\item Diffusion Models
+  
+\end{inparaenum}
+
+% based on Generative Adversarial Networks (GANs), % such as SynFace,
+% % IDnet, SFace, and DisCo; methods leveraging
+% Diffusion Models, % which have recently gained prominence, such as DCFace,
+% % Arc2Face, GANDiffFace, and IDiff-Face; techniques built on
+% Autoencoder % Architectures such as Vec2Face;
+% and  3D Computer Graphics.
+% % , exemplified by DigiFace.
+
+
 
 DCFace~\cite{KimLJL23} introduces a diffusion-based framework for generating
 large-scale synthetic facial datasets with explicit control over subject identity
