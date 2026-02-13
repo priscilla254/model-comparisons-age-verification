@@ -25,7 +25,7 @@
         midjourney/2/Midjourney, %
         sdxl/4/Stable\phantom{j}Diffusion%
         }{
-          \node[anchor=north west, label=above:{\footnotesize \lab}] at (\x,0) {\includegraphics[width=2cm]{figures/black-female-adebe00c9a-\mod}};
+          \node[anchor=north west, label={[yshift=-2mm, scale=0.8]above:{\lab}}] at (\x,-0.4) {\includegraphics[width=1.6cm]{figures/black-female-adebe00c9a-\mod}};
         }
     \end{tikzpicture}
   
@@ -35,14 +35,14 @@
 
 \begin{figure*}
   \centering
-  \includegraphics[width=1\linewidth]{figures/east-asian-female}
+  \includegraphics[width=0.9\linewidth]{figures/east-asian-female}
   \caption{Generated images across all models in the East Asian female category.}
   \label{fig:east-asian-female}
 \end{figure*}
 
 \begin{figure*}
   \centering
-  \includegraphics[width=1\linewidth]{figures/latino-male}
+  \includegraphics[width=0.9\linewidth]{figures/latino-male}
   \caption{Generated images across all models in the Latino or Hispanic descent male category.}
   \label{fig:latino-male}
 \end{figure*}
@@ -75,21 +75,63 @@
 % For gender, we use female and male. 
 
 
-We propose a neuro-symbolic framework for generating a diverse and controllable set of synthetic facial images. By leveraging state-of-the-art text-to-image generative models, our approach enables the specification of high-level symbolic features through textual prompts, allowing fine-grained control over the characteristics of the generated images. This design facilitates systematic dataset construction and supports the flexible customization of demographic, environmental, and individual attributes.
+We propose a descriptive prompt configuration framework for generating a
+diverse and controllable set of synthetic facial images. By leveraging
+state-of-the-art text-to-image generative models, our framework enables the
+specification of the pictured individual and of the scene through textual
+prompts.  This design facilitates systematic dataset construction and supports
+fine-grained control over demographic, environmental, and individual
+attributes.
 
-The symbolic features employed in our framework are organized into three main categories. The first category consists of protected characteristics, including ethnicity, age, and gender. These attributes are explicitly controlled to ensure a balanced and fair distribution of images across demographic groups. The second category captures environmental factors, such as the type of camera used and lighting conditions, which influence image quality and appearance. This category is intended to introduce realistic variability in acquisition settings, reflecting conditions commonly encountered in retail and surveillance environments. The third category describes individual facial and physical characteristics, including facial structure, body build, accessories, hairstyle, and clothing. These features are incorporated to promote realistic population diversity and to mitigate biases present in existing training data.
+% We define 19 features to describe an image, which can be organised into three
+% categories. The first category consists of protected characteristics, including
+% ethnicity, age, and gender. These attributes are explicitly controlled to
+% ensure a balanced and fair distribution of images across demographic
+% groups. The second category captures scenery information, such as the type of
+% camera used and lighting conditions; these influence image quality and
+% appearance. These attributes are intended to introduce variability in
+% acquisition settings, reflecting conditions commonly encountered in retail and
+% surveillance environments. The third category describes individual facial and
+% physical characteristics, including facial structure, body build, hairstyle,
+% accessories, and clothing. These features are incorporated to promote realistic
+% population diversity and to mitigate biases internalised by generative models
+% trained on image collections dominated by fashion photography, advertisements,
+% and curated portraits.
+% %
+% In particular, text-to-image models tend to generate idealised faces with
+% flawless skin, symmetrical features, and model-like aesthetics. By explicitly
+% modeling individual-level variation, our framework aims to counteract this
+% tendency and produce more representative and natural-looking facial images.
 
-In particular, many generative models are trained on large-scale internet image collections that are dominated by fashion photography, advertisements, and curated portraits. As a result, generated faces often exhibit idealized appearances, such as flawless skin, symmetrical features, and model-like aesthetics. By explicitly modeling individual-level variation, our framework aims to counteract this tendency and produce more representative and natural-looking facial images.
 
-For the purposes of this study, we selected specific values for each symbolic
-feature, as summarized in Table~\ref{tab:summary-features-values}. Owing to the
-modular nature of our framework, these values can be easily extended or
-modified for other application scenarios. We adopted the same seven ethnicity
-categories as defined in the FairFace dataset~\cite{KarkkainenJ21}. For age, we
-focused on the range between 22 and 27 years, centered around the critical
-threshold of 25 years, which is commonly used in automated age estimation
-systems to determine legal eligibility. Gender was modeled using the categories
-female and male.
+We define 19 image features grouped into three categories. The first comprises
+protected characteristics--ethnicity, age, and gender--which are explicitly
+controlled to ensure balanced demographic representation. The second captures
+scene-related attributes, such as camera type and lighting conditions,
+introducing variability in acquisition settings typical of retail and
+surveillance environments. The third describes individual facial and physical
+traits, including facial structure, body build, hairstyle, accessories, and
+clothing, to promote realistic population diversity. This explicit modeling of
+individual-level variation helps mitigate biases internalised by generative
+models, which often produce idealised faces with flawless skin, symmetrical
+features and model-like aesthetics, thereby encouraging more representative and
+natural-looking images.
+
+
+For the purpose of this initial study, we selected some values for each
+descriptive feature, as summarized in
+Table~\ref{tab:summary-features-values}. Owing to the modular nature of our
+framework, these values can be easily extended or modified for other
+application scenarios.
+%
+We adopted the same seven ethnicity labels as defined by the FairFace
+dataset~\cite{KarkkainenJ21}, while recognising the limitations of such a
+categorisation.
+%
+For age, we focused on the range between 22 and 27 years, centered around the
+critical threshold of 25 years, which is commonly used in automated age
+estimation systems to determine legal eligibility. Gender was modeled using the
+female and male categories.
 % This controlled selection of feature values enables a focused evaluation of
 % generation quality in borderline age verification scenarios while maintaining
 % demographic diversity.
@@ -119,26 +161,27 @@ female and male.
 
 
 We chose three state-of-the-art text-to-image models:
-\begin{itemize}
-\item GPT-Image-1
-\item Midjourney (v7)
-\item Stable Diffusion (stable-diffusion-xl-1024-v1-0)
-\end{itemize}
-We also initially experimented with DALL-E 3. However it was quickly discarded
-as it was not producing realistic photographs, but rather cartoon-like images.
+\begin{inparaenum}[\it (i)]
+\item GPT-Image-1,
+\item Midjourney (v7), and
+\item Stable Diffusion (stable-diffusion-xl-1024-v1-0).
+\end{inparaenum}
+We also conducted initial experiments with DALL$\cdot$E~3, however did not
+pursue it further, as it tended to produce stylized, cartoon-like images rather
+than realistic photographs.
 %
 We used the paid for options.
 
-Each model was provided with the same prompt semantically, but the exact syntax
-had to be adapted for each model, owing to the differences in how they process
-textual inputs. For example, Stable Diffusion has a so-called \emph{negative
-  prompt} that one can use to enforce more realistic photographs of every day
-people.
+Each model was provided with a semantically equivalent prompt; however the
+exact syntax had to be adapted to account for differences in how the models
+process input. For example, Stable Diffusion has a so-called \emph{negative
+  prompt} that can be used to suppress undesired attributes and to encourage
+generation of more realistic photographs of everyday people.
 
 For each of the seven ethnicities and each of the two genders we generated 25 images, resulting in 350 images per model.
 %
 The values for all other but facial features were chosen randomly. For facial
-features (the features under Individual Features until physical build in
+features (the attributes under Individual Features until physical build in
 Table~\ref{tab:summary-features-values}), we randomly chose two features and
 values for them. An instance of a prompt configuration and the resulting three
 images are shown in Figure~\ref{fig:prompt-black-female}.

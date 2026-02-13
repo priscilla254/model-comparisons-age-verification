@@ -10,28 +10,53 @@
 % \item We also used FairFace to compare the predicted gender, ethnicity and age to those specified in the prompt. 
 % \end{itemize}
 
+% To assess the quality and suitability of the generated facial datasets, we
+% evaluate the three datasets using two complementary quantitative
+% metrics. First, we employ cosine similarity between facial feature embeddings
+% to examine the degree of identity diversity within each dataset. This metric
+% allows us to detect potential identity collapse, a phenomenon in which a
+% generative model produces highly similar or repetitive facial appearances
+% across different samples. High average similarity scores across unrelated
+% images may indicate limited diversity and insufficient inter-subject
+% variation. Second, we use the Open Source Face Image Quality (OFIQ) metric to
+% assess the visual realism and overall quality of the generated images. OFIQ
+% provides an objective measure of image fidelity by evaluating factors such as
+% sharpness, illumination, pose, and occlusion, which are critical for downstream
+% facial analysis tasks.
+% %
+% In addition to these metrics, we use the FairFace classifier to evaluate the
+% consistency between the demographic attributes specified in the textual prompts
+% and those predicted from the generated images. Specifically, we compare the
+% predicted gender, ethnicity, and age with the corresponding prompt conditions
+% to quantify how accurately each model follows the constraints specified in the
+% prompt. This analysis provides further insight into the reliability of
+% text-to-image models for generating controlled facial datasets.
+
+
 To assess the quality and suitability of the generated facial datasets, we
-evaluate the three datasets using two complementary quantitative
-metrics. First, we employ cosine similarity between facial feature embeddings
-to examine the degree of identity diversity within each dataset. This metric
-allows us to detect potential identity collapse, a phenomenon in which a
-generative model produces highly similar or repetitive facial appearances
-across different samples. High average similarity scores across unrelated
-images may indicate limited diversity and insufficient inter-subject
-variation. Second, we use the Open Source Face Image Quality (OFIQ) metric to
-assess the visual realism and overall quality of the generated images. OFIQ
-provides an objective measure of image fidelity by evaluating factors such as
-sharpness, illumination, pose, and occlusion, which are critical for downstream
-facial analysis tasks.
-%
-In addition to these metrics, we use the FairFace classifier to evaluate the
-consistency between the demographic attributes specified in the textual prompts
-and those predicted from the generated images. Specifically, we compare the
-predicted gender, ethnicity, and age with the corresponding prompt conditions
-to quantify how accurately each model follows the constraints specified in the
-prompt. This analysis provides further insight into the controllability and
-reliability of text-to-image models for generating demographically balanced and
-application-relevant facial datasets.
+evaluate them using three complementary quantitative measures. First, cosine
+similarity between facial feature embeddings is used to assess identity
+diversity and detect potential identity collapse, where a model generates
+highly similar or repetitive faces. High similarity scores across unrelated
+images indicate limited inter-subject variation. Second, the Open Source Face
+Image Quality (OFIQ) metric measures visual realism and overall image quality
+by evaluating factors such as sharpness, illumination, pose, and occlusion,
+which are important for downstream facial analysis tasks. Finally, the FairFace
+classifier is used to examine the consistency between demographic attributes
+specified in the prompts and those predicted from the generated
+images. Predicted gender, ethnicity, and age are compared against prompt
+configurations to quantify how accurately each model adheres to the specified
+constraints, providing further insight into the reliability of text-to-image
+models for controlled facial dataset generation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/cosine_similarity_all_plus_real}
+  
+  \vspace{-2mm}
+  \caption{Cosine similarity scores for our synthesised and real datasets.}
+  \label{fig:cosine-ours-vs-real}
+\end{figure}
 
 \subsection{Cosine similarity}
 
@@ -68,45 +93,42 @@ duplication.
 GPT-Image-1 produced slightly higher similarity scores than Midjourney or
 Stable Diffusion, suggesting marginally reduced diversity.
 %
-The overall results indicate that no systematic identity collapse occurred and
-that the models did not repeatedly generate the same facial appearance,
-preserving inter-subject diversity of the generated datasets.
+% The overall results indicate that no systematic identity collapse occurred and
+% that the models did not repeatedly generate the same facial appearance,
+% preserving inter-subject diversity of the generated datasets.
 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/ofiq_error_by_ethnicity}
+  \includegraphics[width=0.9\linewidth]{figures/ofiq_uqs_all_plus_real}
   
   \vspace{-2mm}
-  \caption{OFIQ erros stats by ethnicity.}
-  \label{fig:ofiq-error}
+  \caption{UQS for our synthesised and real datasets.}
+  \label{fig:uqs-ours-vs-real}
 \end{figure}
+
+In Figure~\ref{fig:cosine-ours-vs-real} we report a comparison of the
+distributions of cosine similarity scores for our synthesised datasets and two
+datasets of real-world images, Face Research Lab London~\cite{DeBruineJ24} and
+SCFace~\cite{GrgicDG11}.
+
 
 \subsection{OFIQ: Open Source Face Image Quality}
 
 OFIQ is an open source framework designed to assess quality of facial images in
 regards to biometric applications~\cite{Merkle+22}.  It provides a
 \emph{Unified Quality Score (UQS)} ranging from 0 to 100, where higher scores
-indicate better quality.
-%
-The following factors are taken into account:
-
-\begin{itemize}
-\item Face detection and alignment quality
-\item Image sharpness and resolution
-\item Lighting conditions
-\item Background uniformity
-\item Facial pose and orientation
-\item Overall image quality metrics
-\end{itemize}
+indicate better quality, and takes into account factors including face
+detection and alignment quality, image sharpness and resolution, lighting
+conditions, background uniformity, and facial pose and orientation.
 
 We computed UQS for all generated images. For Stable Diffusion, there were 24
-images with assigned score 0, meaning that either no face was detected, or the
-image was considered of too low quality.
+images with score~0, meaning that either no face was detected, or the image was
+considered of too low quality; there was at least one error for each ethnicity.
 %
-Figure~\ref{fig:ofiq-error} reports on the number of such images by ethnicity.
+%Figure~\ref{fig:ofiq-error} reports on the number of such images by ethnicity.
 %
-
+%
 The distributions of non-zero UQS scores split by ethnicities are presented as
 violin plots in Figure~\ref{fig:unified-quality-score}.
 %
@@ -120,6 +142,9 @@ suggesting that GPT-Image-1 on average produced images of better quality.
 Instead, the scores for Stable Diffusion have a higher variability, on average
 producing lower quality images.
 
+In Figure~\ref{fig:uqs-ours-vs-real} we report a comparison of the
+distributions of UQS for our synthesised datasets and the Face Research Lab
+London and SCFace datasets.
 
 
 
@@ -137,7 +162,7 @@ producing lower quality images.
 
 \begin{figure}[t]
   \centering
-  \small
+  \footnotesize
   Female\\
   \includegraphics[width=0.9\linewidth]{figures/prediction_errors_ethnicity_Female}
   
@@ -152,7 +177,7 @@ producing lower quality images.
 
 \begin{figure*}[t]
   \centering
-  \small
+  \footnotesize
   Female\\
   
   \includegraphics[width=0.32\linewidth]{figures/prediction_errors_age_margin_gpt-image-1_Female}
@@ -214,17 +239,19 @@ groups with high error rates.
 Second, FairFace itself may inherit demographic biases from its training
 dataset, which can further affect its classification performance.
 %
-Finally, we cannot discard the fact that Indian, Latino, Middle Eastern, and
-Southeast Asian ethnic groups may exhibit overlapping visual characteristics in
-terms of skin tone and hair colour, making both automatic and by a human
-classification more challenging.
+Finally, the inherent limitation of the chosen categorisation of the
+ethnicities may make classification more challenging.
+% we cannot discard the fact that Indian, Latino, Middle Eastern, and
+% Southeast Asian ethnic groups may exhibit overlapping visual characteristics in
+% terms of skin tone and hair colour, making both automatic and by a human
+% classification more challenging.
 %
 This further highlights the need for more quality and balanced datasets for
 biometric applications.
 
 \begin{figure}[t]
   \centering
-  \small
+  \footnotesize
   Female\\
   \includegraphics[width=0.9\linewidth]{figures/prediction_errors_gender_Female}
 
@@ -284,7 +311,7 @@ magnitude of the predicted age bin error. The assigned age bin for all our
 generated images was 20--29. The oldest predictions were in the age bin 40--49
 (error margin $20$) and the youngest in the age bin 10--19 (error margin
 $-10$).
-
+%
 While these results may be difficult to interpret, given the lack of ground
 truth, we can compare whether the text-to-image models and FairFace agree with
 each other.

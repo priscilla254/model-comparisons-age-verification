@@ -11,57 +11,60 @@
 % \end{itemize}
 
 
-Facial image analysis has become an essential component of many modern computer
+Facial image analysis has become an essential component of modern computer
 vision systems, with applications ranging from identity verification to facial
 age estimation. In particular, age estimation plays a crucial role in a growing
-number of applications.
-% commercial and regulatory contexts, including access to age-restricted goods
-% and services.
-Retailers and online platforms are increasingly required to verify customers'
-age to comply with regulations related to the sale of restricted items such as
-sharp items, alcohol, drugs, and adult content.
+number of commercial scenarios involving access to age-restricted goods and
+services.
+% Automated checkout tills must have a way to verify customers' age to comply
+% with regulations related to the sale of restricted items such as sharp items
+% and alcohol.
 %
-In the UK, the Online Safety Act~\cite{Schmidt24} came into force in July
-2025, % aims to protect children from seeing illegal and harmful materials,
-whereby online platforms have to implement age checks for access to illegal and
-harmful material.
+In the UK, the Online Safety Act~\cite{Schmidt24}, which came into force in
+July 2025, requires online platforms to implement age checks for access to
+illegal and harmful material.
 %
-As a result, reliable automated age estimation systems have
-become a key technological requirement.
+As a consequence, reliable automated age estimation has emerged as a key
+technological requirement.
 
-Deep learning~\cite{Goodfellow+16} underpins modern facial image analysis
-technology.  The development of accurate models therefore depends heavily on
-the availability of large, diverse, and high-quality training
-datasets. However, existing facial image datasets present several significant
-challenges. First, many datasets are difficult to access due to licensing
-restrictions or high acquisition costs. Second, privacy concerns limit the
-collection, storage, and sharing of real facial images, particularly when
-vulnerable populations such as children are involved. Third, and most
-importantly, many publicly available datasets are subject to substantial
-demographic and contextual biases. These biases often manifest themselves in
-limited diversity of the ethnicity, cultural background and age categories
-\cite{BuolamwiniG18,Drozdowski+20,Clapes+18}.
+Deep learning~\cite{Goodfellow+16}, the main driving force of modern Artificial
+Intelligence (AI), powers state-of-the-art facial image analysis technology.
+The development of accurate models therefore relies heavily on the
+availability of large, diverse, and high-quality training datasets. However,
+existing facial image datasets present several significant
+challenges. % First, many datasets are difficult to access due to licensing
+% restrictions or high acquisition costs.
+First, privacy and ethics considerations limit the collection, storage, and
+sharing of real facial images, particularly when vulnerable populations, such
+as children, are involved. Second, many publicly available datasets demonstrate
+substantial biases, including limited individual and contextual
+diversity~\cite{BuolamwiniG18,Drozdowski+20,Clapes+18}.
 %
 % For the modern generative AI models that consume all the information available
 % online, there are further biases such as body type, facial accessories, and
 % perceived attractiveness.
+%
+Because of this, various marginalised groups (e.g., ethnic minorities,
+children) and real-world environments (e.g., photographs captured in retail
+settings) remain underrepresented.
+%
+Facial age estimation models trained on such imbalanced datasets risk having
+reduced performance when deployed in real-world applications~\cite{Albiero+20}.
 
-As a consequence, several demographic groups remain underrepresented in current
-training data, including ethnic and cultural minorities, individuals with high
-body-mass index, children, and other marginalized populations. Models trained
-on such imbalanced datasets risk having reduced performance across
-underrepresented user groups~\cite{Albiero+20}. This raises concerns regarding
-the reliability of facial age estimation systems when deployed in real-world
-applications.
-
-Recent advances in generative artificial intelligence (AI), particularly in
-text-to-image diffusion models, offer a promising alternative for addressing
-data scarcity and bias. These models are capable of generating highly realistic
-synthetic images based on textual descriptions, potentially enabling the
-creation of large-scale, customizable, and privacy-preserving datasets. This
-raises an important research question: can generative AI be effectively used to
-produce a diverse and realistic set of facial images suitable for training and
-evaluating age estimation systems?
+To address these issues, various methods for generating synthetic facial
+datasets have been proposed, for an overview refer to \cite{Vidal+25}.  A
+common limitation of existing approaches is their low-level nature, which
+requires users to have a substantial technical expertise in setting up,
+configuring and integrating multiple AI tools.
+%
+Recent advances in generative AI, particularly in text-to-image diffusion
+models, offer a promising alternative to these hands-on
+approaches. Text-to-image models can generate highly realistic synthetic images
+from textual descriptions, enabling the creation of customisable datasets using
+off-the-shelf AI tools. This raises an important research question: can
+text-to-image models be effectively used to produce a diverse and realistic set
+of facial images suitable for training and evaluating age estimation systems?
+%, and privacy-preserving
 
 In this paper, we investigate this question by focusing on a practical
 deployment scenario in which facial images are assumed to be captured by shop
@@ -71,17 +74,17 @@ moderate image quality, and are meant to reflect realistic operational settings
 for age verification systems.
 %
 To enable a principled approach for generating controlled and diverse facial
-image datasets, we proposed a symbolic framework that leverages the ability of
-text-to-image models to understand textual prompts. This framework defines 19
-features--including protected characteristics such as ethnicity and gender, the
-environment where the photograph is `taken', and the appearance of the
-individual--as well as a number of possible values for each of the features.
+image datasets, we propose a descriptive framework for configuring textual
+prompts. This framework defines 19 features--including protected
+characteristics such as ethnicity and gender, the scene in which the photograph
+is `captured', and the appearance of the individual--as well as a number of
+possible values for each of the features. 
 
-We then identified three state-of-the-art text-to-image models:
-GPT-Image-1~\cite{gptimage1}, Midjourney~\cite{midjourney} and Stable
+
+For our initial experiments, we identified three state-of-the-art text-to-image
+models: GPT-Image-1~\cite{gptimage1}, Midjourney~\cite{midjourney} and Stable
 Diffusion~\cite{stablediffusion}, and, using our framework, generated 350
-images per model, each with a prompt specifying a value for 11
-features.
+images per model, each with a prompt specifying a value for 11 features.
 %
 We evaluated the resulting three datasets using a range of automated
 metrics. These include cosine similarity to assess identity consistency and
