@@ -57,3 +57,5 @@ Thumbs.db
 research_outputs/
 
 # Real datasets (image files) live under research_outputs/real_datasets/ (covered by research_outputs/ above)
+# Third-party papers (kept locally, not shared)
+literature/
